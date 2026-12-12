@@ -3059,6 +3059,7 @@ function pnlCardHTML(badge, code, it, actions){
   const steps = (it.field || []).map(s => `<li>${esc(s)}</li>`).join('');
   const tel = (pnlBrandObj().phone || '').replace(/[^0-9]/g, '');  const off = it.official ? `<div class="pres-k">공식 안내</div><div class="pres-official">${esc(it.official)}</div>` : '';
   const chk = it.check ? `<div class="pres-k">점검 포인트</div><div class="pres-official">${esc(it.check)}</div>` : '';
+  const openBtn = it.open ? `<button class="go" data-pnl-open="${esc(it.open)}">코드 상세 점검 보기</button>` : '';
   return `<div class="pres">
     <div class="pres-top"><span class="pres-badge">${badge}</span><div class="pcause">${esc(it.cause || it.title)}</div></div>
     ${code ? `<div class="pres-code">${esc(code)}</div>` : ''}
@@ -3067,6 +3068,7 @@ function pnlCardHTML(badge, code, it, actions){
       ${off}${chk}
       ${steps ? `<div class="pres-k">현장 1차 조치</div><ol class="pres-steps">${steps}</ol>` : ''}
       <div class="pres-actions">
+        ${openBtn}
         ${actions || ''}
         ${tel ? `<a href="tel:${tel}"><svg><use href="#i-tel"/></svg>${esc(pnlBrandObj().phone)}</a>` : ''}
         <button class="again" data-pnl-reset="1">다시</button>

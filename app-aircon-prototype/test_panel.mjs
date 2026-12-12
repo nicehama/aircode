@@ -5,6 +5,12 @@ import fs from "fs";
 process.env.TMPDIR = "/workspace/.tools/tmp";
 const URL = "file:///workspace/work/aircode/index.html";
 const OUT = "/workspace/downloads";
+const fails = [];
+const expect = (label, got, want) => {
+  const ok = typeof want === "string" ? got.includes(want) : want.test(got);
+  console.log(`    ${ok ? "PASS" : "FAIL"} ${label}: ${got}`);
+  if (!ok) fails.push(`${label} → ${got} (기대: ${want})`);
+};
 
 const exe = await chromium.executablePath();
 const browser = await puppeteer.launch({
@@ -34,6 +40,28 @@ async function run(page, tag, vp) {
   const open = await page.evaluate(() => ({ panel: !!document.querySelector("#toolPanel .picon"), body: getComputedStyle(document.querySelector("#ledBody")).display }));
   console.log(`[${tag}] panel:`, open.panel, "| ledBody display:", open.body);
 
+  // [0] 표시판 데이터 정합성: 패턴의 ids 는 반드시 그 모델 slots 안의 키여야 한다(누르면 닿는 조합만 남김)
+  const integrity = await page.evaluate(() => {
+    const bad = [], dup = [];
+    for (const b of PANELS.brands) for (const m of (b.models || [])) {
+      if (m.kind !== 'icons') continue;
+      const keys = m.slots.map(s => s.k);
+      const seen = new Set();
+      for (const p of (m.patterns || [])) {
+        if (p.all) continue;
+        const out = p.ids.filter(k => !keys.includes(k));
+        if (out.length) bad.push(`${b.id}/${m.id}: ${p.title} → ${out.join(',')}`);
+        const sig = p.ids.slice().sort().join('|');
+        if (seen.has(sig)) dup.push(`${b.id}/${m.id}: ${sig}`);
+        seen.add(sig);
+      }
+    }
+    return { bad, dup };
+  });
+  console.log(`[${tag}] 표시판 정합성 — 누를 수 없는 패턴`, integrity.bad.length, "| 중복 조합", integrity.dup.length);
+  if (integrity.bad.length) fails.push(`닿지 않는 패턴: ${integrity.bad.join(' / ')}`);
+  if (integrity.dup.length) fails.push(`중복 조합: ${integrity.dup.join(' / ')}`);
+
   const res = async () => page.evaluate(() => {
     const p = document.querySelector("#pnlResult .pres");
     if (!p) { const n = document.querySelector("#pnlResult .pnone"); return n ? "NONE: " + n.textContent.trim().slice(0, 44) : ""; }
@@ -56,6 +84,44 @@ async function run(page, tag, vp) {
   await click('[data-pk="power"]'); await click('[data-pk="drop"]');
   console.log("[1] sam 4way4 전원+물방울 →", await res());
   await shot(`panel_v16_${tag}_01_sam4way4_power_drop`);
+  // [1-b] 4WAY 4램프 · 시계(예약) 단독 → 실내기 팬모터 이상(E154/E155 계열)
+  await click('[data-pk="power"]'); await click('[data-pk="drop"]');
+  await click('[data-pk="clock"]');
+  console.log("[1b] sam 4way4 시계 단독 →", await res());
+  expect("[1b] 시계 단독 원인", await res(), "실내기 팬모터 이상 (E154/E155 계열)");
+  const clockCard = await page.evaluate(() => {
+    const p = document.querySelector("#pnlResult .pres");
+    if (!p) return null;
+    return {
+      subtitle: (p.querySelector(".pres-body .pres-official") || {}).textContent || "",
+      steps: [...p.querySelectorAll(".pres-steps li")].map((l) => l.textContent.trim()),
+      openBtn: (p.querySelector("[data-pnl-open]") || {}).textContent || "",
+    };
+  });
+  console.log("    카드", JSON.stringify(clockCard));
+  expect("[1b] 공식 표 자리 안내", clockCard.subtitle, /바람개비\(송풍\)/);
+  expect("[1b] 현장 조치 4단계", String(clockCard.steps.length), "4");
+  expect("[1b] 코드 상세 버튼", clockCard.openBtn, "코드 상세 점검 보기");
+  await shot(`panel_v17_${tag}_01_sam4way4_clock_only`);
+  // E154/E155 상세 시트가 열리는지
+  await click('[data-pnl-open]');
+  const sheet = await page.evaluate(() => {
+    const s = document.querySelector(".sheet-code");
+    const t = document.querySelector(".sheet-code") ? document.querySelector("#sheet").textContent : "";
+    return { code: s ? s.textContent.trim() : "", hasE155: /E155/.test(t) };
+  });
+  console.log("    상세 시트", JSON.stringify(sheet));
+  expect("[1b] 상세 시트 코드", sheet.code + (sheet.hasE155 ? " (E155 포함)" : ""), /C15[45]/);
+  await click("#sheetClose");
+  // 시계 + 다른 아이콘 조합은 그대로 (시계 단독 상태에서 시작)
+  await click('[data-pk="power"]');
+  expect("[1c] 전원+시계", await res(), "실외기 실외 온도 센서 이상");
+  await click('[data-pk="power"]'); await click('[data-pk="drop"]');
+  expect("[1d] 물방울+시계", await res(), "통신 불량");
+  await click('[data-pk="drop"]'); await click('[data-pk="grid"]');
+  expect("[1e] 시계+바둑판", await res(), "워터펌프");
+  // [2]를 위해 전원+물방울 상태로 되돌림
+  await click('[data-pmodel="sam-4way4"]'); await click('[data-pk="power"]'); await click('[data-pk="drop"]');
   await click('[data-pk="clock"]'); await click('[data-pk="grid"]');
   console.log("[2] sam 4way4 전체 →", await res());
   await click('[data-pmodel="sam-4way5"]'); await click('[data-pk="clock"]');
@@ -119,4 +185,11 @@ all = all.concat(await run(pg2, "d1280", { width: 1280, height: 900, deviceScale
 await pg2.screenshot({ path: `${OUT}/panel_v16_d1280_05_ledtab.png`, fullPage: false });
 
 await browser.close();
+if (fails.length) {
+  console.log("ASSERT FAIL", fails.length);
+  fails.forEach((f) => console.log("  -", f));
+  process.exitCode = 1;
+} else {
+  console.log("ASSERT OK");
+}
 console.log("TOTAL ERRORS", all.length);

@@ -68,7 +68,8 @@ console.log("    전원+물방울 →", (await page.$eval("#pnlResult .pcause", 
 
 // 3) 탭 전환·현장 진단 회귀
 await page.click('#tabbar button[data-tab="check"]'); await wait(400);
-console.log("[6] 현장 진단 진입 →", await page.evaluate(() => !!document.querySelector(".dxfam, [data-dx-family], .fam-card")));
+console.log("[6] 현장 진단 진입 →", await page.evaluate(() => !!document.querySelector("#dxStart")),
+  "| 계열", await page.$$eval("#dxFams .dx-fam", (n) => n.length));
 await page.click('#tabbar button[data-tab="promo"]'); await wait(400);
 console.log("[7] 더보기 고객센터 행 →", await page.$$eval("#centers .center-row", (n) => n.length));
 

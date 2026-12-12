@@ -14150,7 +14150,7 @@ body.authed .gate{display:none !important}
           "layout": "arc",
           "display": "카세트 모서리 표시부 · 램프 4개 (바둑판·시계·물방울·전원 순)",
           "lampColor": "green",
-          "note": "4WAY는 램프 개수에 따라 같은 조합도 뜻이 다릅니다. 표시부 램프가 4개면 이 표, 5개면 [4WAY · 램프 5개]를 고르세요.",
+          "note": "4WAY는 램프 개수에 따라 같은 조합도 뜻이 다릅니다. 표시부 램프가 4개면 이 표, 5개면 [4WAY · 램프 5개]를 고르세요. 3번 자리 아이콘은 제품에 따라 시계(예약)이거나 바람개비(송풍)입니다. 공식 표의 바람개비(송풍) 자리와 같은 자리이니, 3번 자리 아이콘이 무엇이든 그 자리를 누르세요.",
           "source": "ssvc-25156",
           "slots": [
             {"k": "grid", "label": "바둑판(필터)", "icon": "i-grid"},
@@ -14175,11 +14175,13 @@ body.authed .gate{display:none !important}
               "pick": true
             },
             {
-              "ids": ["fan"],
-              "title": "바람개비(송풍)만 깜박",
-              "cause": "실내기 팬모터 이상",
+              "ids": ["clock"],
+              "title": "시계(예약)만 깜박 — 공식 표의 바람개비(송풍) 자리",
+              "cause": "실내기 팬모터 이상 (E154/E155 계열)",
               "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
-              "field": ["전원 차단기 1분 리셋", "전원 차단 후 팬을 손으로 돌려 구속·이물 확인", "팬모터 커넥터 체결 확인, 반복되면 모터 교체 검토"]
+              "check": "공식 표(삼성전자서비스 25156)의 4WAY 램프 4개형은 이 자리를 바람개비(송풍) 단독 깜박 = 실내기 팬모터 이상으로 적었습니다. 현장 표시판 3번 자리가 시계(예약)로 되어 있는 모델도 같은 자리·같은 고장입니다. 코드로는 E154·E155(실내기 팬모터 상단·중단·하단) 계열입니다.",
+              "field": ["전원 차단기 1분 리셋(리모컨 OFF는 리셋 아님)", "전원 차단 후 팬을 손으로 돌려 구속·이물·베어링 유격 확인", "팬모터 커넥터 체결·삽입 깊이와 권선 저항 확인", "리셋 후 같은 자리가 다시 깜박이면 팬모터(송풍모터) 교체 검토"],
+              "open": "samsung-46"
             },
             {
               "ids": ["power", "clock"],
@@ -16326,6 +16328,7 @@ function pnlCardHTML(badge, code, it, actions){
   const steps = (it.field || []).map(s => `<li>${esc(s)}</li>`).join('');
   const tel = (pnlBrandObj().phone || '').replace(/[^0-9]/g, '');  const off = it.official ? `<div class="pres-k">공식 안내</div><div class="pres-official">${esc(it.official)}</div>` : '';
   const chk = it.check ? `<div class="pres-k">점검 포인트</div><div class="pres-official">${esc(it.check)}</div>` : '';
+  const openBtn = it.open ? `<button class="go" data-pnl-open="${esc(it.open)}">코드 상세 점검 보기</button>` : '';
   return `<div class="pres">
     <div class="pres-top"><span class="pres-badge">${badge}</span><div class="pcause">${esc(it.cause || it.title)}</div></div>
     ${code ? `<div class="pres-code">${esc(code)}</div>` : ''}
@@ -16334,6 +16337,7 @@ function pnlCardHTML(badge, code, it, actions){
       ${off}${chk}
       ${steps ? `<div class="pres-k">현장 1차 조치</div><ol class="pres-steps">${steps}</ol>` : ''}
       <div class="pres-actions">
+        ${openBtn}
         ${actions || ''}
         ${tel ? `<a href="tel:${tel}"><svg><use href="#i-tel"/></svg>${esc(pnlBrandObj().phone)}</a>` : ''}
         <button class="again" data-pnl-reset="1">다시</button>

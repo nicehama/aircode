@@ -48,6 +48,15 @@ await page.evaluate(() => { document.querySelector("#pnlStage").scrollIntoView({
 await wait(300);
 await page.screenshot({ path: `${OUT}/panel_v16_live_01_sam4way4.png` });
 
+// 1-b) 삼성 4WAY 4개 · 시계(예약) 단독 → 실내기 팬모터 이상(E154/E155 계열)
+await click('[data-pk="power"]'); await click('[data-pk="drop"]'); await click('[data-pk="clock"]');
+const clockOnly = await res();
+console.log("[live 1b] 삼성 4WAY4 시계 단독 →", clockOnly,
+  /실내기 팬모터 이상 \(E154\/E155 계열\)/.test(clockOnly) ? "PASS" : "FAIL");
+await page.evaluate(() => { document.querySelector("#pnlStage").scrollIntoView({ block: "start" }); window.scrollBy(0, -70); });
+await wait(300);
+await page.screenshot({ path: `${OUT}/panel_v17_live_01_sam4way4_clock_only.png` });
+
 // 2) LG CH21
 await click('[data-pbrand="lg"]');
 for (let i = 0; i < 2; i++) await click('[data-pt="tens"]');
