@@ -3183,8 +3183,8 @@ function initPanel(){
       PNL.counts[k] = Math.max(t.min || 0, (PNL.counts[k] || 0) - 1); pnlRender(); return; }
     const pt = e.target.closest('[data-pt]');
     if (pt){ const k = pt.dataset.pt, t = (model.tiles || []).find(x => x.k === k) || {};
-      const max = t.max || 9, min = t.min || 0;
-      PNL.counts[k] = (PNL.counts[k] || 0) >= max ? min : (PNL.counts[k] || 0) + 1; pnlRender(); return; }
+      const max = t.max || 9;
+      PNL.counts[k] = (PNL.counts[k] || 0) >= max ? 0 : (PNL.counts[k] || 0) + 1; pnlRender(); return; }
   });
   $('#pnlResult').addEventListener('click', e => {
     const r = e.target.closest('[data-pnl-reset]');
