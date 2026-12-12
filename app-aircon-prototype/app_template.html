@@ -256,6 +256,88 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;p
 .lampchips{display:flex;flex-wrap:wrap;gap:6px}
 .lampchip{font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:9px;padding:6px 8px;line-height:1.35;background:#fff;color:var(--ink2);text-align:left}
 .lampchip.on{background:#0F2E38;border-color:#0F2E38;color:#fff}
+/* ---------- v16: 표시부 아이콘·램프 눌러서 찾기 ---------- */
+.plchips{display:flex;flex-wrap:wrap;gap:5px;margin:-4px 0 11px}
+.plchips button{font-size:11px;font-weight:700;letter-spacing:-.2px;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:9px;padding:7px 9px;line-height:1.25}
+.plchips button.on{background:#0F2E38;border-color:#0F2E38;color:#fff}
+.pdisp{position:relative;border-radius:16px;padding:15px 12px 12px;background:linear-gradient(168deg,#333B42 0%,#232B31 58%,#1A2126 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden}
+.pdisp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pdisp-head span{font-size:10px;color:#93A7AE;letter-spacing:-.1px;line-height:1.35}
+.pdisp-head b{font-size:10.5px;color:#CFE0E4;background:rgba(255,255,255,.08);border-radius:6px;padding:2px 7px;font-weight:700;flex:none}
+.picons{display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:2px 0 2px;min-height:80px}
+.picons.arc{padding-top:4px;position:relative;display:block;height:100px}
+.picons.arc .picon{position:absolute;width:23%;transform:translateX(-50%)}
+.picon{flex:1;max-width:78px;background:none;border:0;display:grid;place-items:center;gap:5px;padding:6px 1px 2px;color:#93A7AE;transition:transform .08s ease}
+.picon:active{transform:scale(.96)}
+.picon svg{width:26px;height:26px;color:#B7C6CC}
+.picon .plabel{font-size:9.5px;font-weight:700;letter-spacing:-.3px;color:#9FB0B6;white-space:nowrap;line-height:1}
+.picon .plamp{width:10px;height:10px;border-radius:50%;background:#4A585F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:.12s}
+.picon.on svg{color:#EAFFF6}
+.picon.on .plabel{color:#EAFFF6}
+.picon.on .plamp{animation:plblink 1.05s ease-in-out infinite}
+.picon.lit .plamp{animation:none}
+.picon.c-green.on .plamp{background:#5BFFA8;box-shadow:0 0 10px 3px rgba(91,255,168,.65)}
+.picon.c-orange.on .plamp{background:#FFB84D;box-shadow:0 0 10px 3px rgba(255,184,77,.6)}
+.picon.c-red.on .plamp{background:#FF6B6B;box-shadow:0 0 10px 3px rgba(255,107,107,.6)}
+.picon.c-blue.on .plamp{background:#5FB2FF;box-shadow:0 0 10px 3px rgba(95,178,255,.6)}
+.picon.c-sky.on .plamp{background:#33B5E5;box-shadow:0 0 10px 3px rgba(51,181,229,.65)}
+.picon.c-lime.on .plamp{background:#8FCF3F;box-shadow:0 0 10px 3px rgba(143,207,63,.6)}
+@keyframes plblink{0%,49%{opacity:1}50%,100%{opacity:.18}}
+.plamp-row{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.plamp-row button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:7px 10px;color:#CFE0E4;font-size:11px;font-weight:700}
+.plamp-row button i{width:11px;height:11px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.plamp-row button.on{border-color:#5BFFA8;background:rgba(91,255,168,.14)}
+.pglass{width:104px;height:104px;border-radius:50%;margin:2px auto 0;display:grid;place-items:center;border:2px solid rgba(255,255,255,.13);position:relative}
+.pglass i{width:26px;height:26px;border-radius:50%;background:#4A585F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:.15s}
+.pglass i.on{animation:plblink 1.05s ease-in-out infinite}
+.pglass i.on.sky{background:#33B5E5;box-shadow:0 0 18px 6px rgba(51,181,229,.55)}
+.pglass i.on.lime{background:#8FCF3F;box-shadow:0 0 18px 6px rgba(143,207,63,.5)}
+.pglass i.on.blue{background:#2F6BE0;box-shadow:0 0 18px 6px rgba(47,107,224,.55)}
+.pglass i.on.red{background:#D93636;box-shadow:0 0 18px 6px rgba(217,54,54,.55)}
+.pglass i.on.steady{animation:none}
+.pseg{display:flex;gap:5px;margin-top:11px}
+.pseg button{flex:1;font-size:10.5px;font-weight:700;color:#9FB0B6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:7px 2px;white-space:nowrap}
+.pseg button.on{background:#5BFFA8;border-color:#5BFFA8;color:#06301F}
+.pnote{font-size:10.5px;color:#93A7AE;line-height:1.55;margin-top:10px}
+.ptally{display:flex;gap:8px;margin-top:4px}
+.ptally.one .ptile{flex:0 0 58%;margin:0 auto}
+.ptally .ptile{flex:1;border-radius:13px;padding:21px 5px 9px;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#DCEAEE;position:relative}
+.ptally .ptile:active{filter:brightness(1.15)}
+.ptally .pt-l{display:block;font-size:10px;font-weight:700;color:#A9BCC2;line-height:1.25}
+.ptally .pt-s{display:block;font-size:9px;color:#8195A0;margin-top:2px;line-height:1.2}
+.ptally .pt-n{font-family:ui-monospace,Menlo,monospace;font-size:27px;font-weight:800;line-height:1.15;margin-top:3px}
+.ptally .pt-d{position:absolute;top:4px;right:5px;width:19px;height:19px;border-radius:6px;background:rgba(255,255,255,.1);color:#CFE0E4;font-size:13px;font-weight:700;display:grid;place-items:center;line-height:1}
+.ptally .pt-n.red{color:#FF8B8B}
+.ptally .pt-n.green{color:#6BFFB4}
+.ptally .pt-n.orange{color:#FFC169}
+.pstate{display:flex;gap:5px;margin-top:9px}
+.pstate button{flex:1;font-size:10.5px;font-weight:700;color:#9FB0B6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:7px 2px}
+.pstate button.on{background:#FFC169;border-color:#FFC169;color:#3A2600}
+.pcard{border:1px solid #E4EDEF;border-radius:12px;padding:11px 12px;margin-top:9px;background:#fff}
+.pcard b{display:block;font-size:12px;color:#123;margin-bottom:3px}
+.pcard p{font-size:11.5px;color:#4F666C;line-height:1.55}
+.pres{margin-top:11px;border-radius:14px;overflow:hidden;border:1px solid #CFE7E2;background:#F4FCFA;animation:fade .2s}
+.pres-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:11px 12px 0}
+.pres-top .pcause{font-size:13px;font-weight:800;color:#0A2E3A;letter-spacing:-.3px;line-height:1.35}
+.pres-badge{font-size:9.5px;font-weight:800;color:#0B6E6E;background:#D6F0EB;border-radius:6px;padding:2px 6px}
+.pres-code{font-family:ui-monospace,Menlo,monospace;font-size:22px;font-weight:800;color:#0A2E3A;padding:0 12px;margin-top:2px}
+.pres-body{padding:8px 12px 12px}
+.pres-k{font-size:10px;font-weight:800;color:#0B6E6E;letter-spacing:.3px;margin-top:9px}
+.pres-official{font-size:11.5px;color:#3F5A57;line-height:1.55;margin-top:3px}
+.pres-steps{margin:4px 0 0;padding:0;list-style:none;counter-reset:ps}
+.pres-steps li{counter-increment:ps;position:relative;padding-left:19px;font-size:11.8px;color:#20403D;line-height:1.55;margin-top:3px}
+.pres-steps li::before{content:counter(ps);position:absolute;left:0;top:1px;width:14px;height:14px;border-radius:50%;background:#0B6E6E;color:#fff;font-size:9px;font-weight:800;display:grid;place-items:center}
+.pres-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.pres-actions button,.pres-actions a{flex:1;min-width:92px;height:34px;border-radius:9px;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;white-space:nowrap}
+.pres-actions a{font-size:11px}
+.pres-actions .go{background:var(--primary);color:#fff}
+.pres-actions .again{background:#E6F0EF;color:#0B6E6E}
+.pres-actions a{background:#FDECEC;color:#B91C1C}
+.pres-actions a svg{width:13px;height:13px}
+.pnone{margin-top:10px;border:1px dashed #D6C7A8;background:#FFFBF2;border-radius:11px;padding:10px 12px;font-size:11.5px;color:#7A5A20;line-height:1.55}
+.pnone b{color:#5C4210}
+.psrc{font-size:10px;color:var(--muted);line-height:1.5;margin-top:10px}
+.psrc a{color:#0B6E6E;text-decoration:underline;text-underline-offset:2px}
 .ledtable{width:100%;border-collapse:collapse;font-size:11.5px}
 .ledtable th{text-align:left;font-size:10.5px;color:var(--muted);font-weight:700;padding:6px 4px;border-bottom:1px solid var(--line)}
 .ledtable td{padding:7px 4px;border-bottom:1px solid #F0F4F5;vertical-align:top;line-height:1.45}
@@ -768,6 +850,8 @@ body.authed .gate{display:none !important}
     <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.2 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2.8-6 6-10Z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
     <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 9.8c0-3 1-5 3-5s2.4 4-1 6.2M14.2 13c2.6 1.6 3.2 3.8 1.8 5-1.6 1.3-4.2-1.4-2-5M9.8 13c-2.6 1.6-3.2 3.8-1.8 5 1.6 1.3 4.2-1.4 2-5M12 9.8c0-3-1-5-3-5s-2.4 4 1 6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 8c2.2 0 2.2 2 4.5 2S9.7 8 12 8s2.2 2 4.5 2S18.8 8 21 8M3 14c2.2 0 2.2 2 4.5 2S9.7 14 12 14s2.2 2 4.5 2S18.8 14 21 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-broom" viewBox="0 0 24 24"><path d="M14.5 3.5 10 8M9 8.6l6.4 6.4M7.6 10c-1.6.6-2.7 2.1-2.9 3.9-.2 2 .6 4 2 5.6l1.3 1.4 8.6-8.6-1.4-1.3c-1.6-1.5-3.6-2.2-5.6-2-1 0-1.6.4-2 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m9.4 12.5-2.1 2.1M12 15.2l-2.1 2.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".65"/></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16" stroke="currentColor" stroke-width="1.2" opacity=".7"/></symbol>
     <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.5 6.5a7 7 0 1 0 9 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
@@ -901,6 +985,22 @@ body.authed .gate{display:none !important}
       </div>
 
             <div class="sec-head"><div class="sec-title"><span class="num">2</span>직접 찾기</div><div class="sec-sub">AI 없이도 바로</div></div>
+
+      <!-- 표시부 아이콘·램프 눌러서 찾기 (v16) -->
+      <div class="tool open" id="toolPanel">
+        <button class="tool-head" data-toggle="toolPanel">
+          <span class="tool-ico"><svg><use href="#i-bulb"/></svg></span>
+          <span class="tool-tt"><b>표시부 아이콘·램프 눌러서 찾기</b><span>깜빡이는 아이콘을 톡톡 — 코드·원인·현장 조치</span></span>
+          <span class="chev2"><svg><use href="#i-down"/></svg></span>
+        </button>
+        <div class="tool-body">
+          <div class="seg" id="pnlBrands"></div>
+          <div class="plchips" id="pnlModels"></div>
+          <div id="pnlStage"></div>
+          <div id="pnlResult"></div>
+          <p class="psrc" id="pnlSrc"></p>
+        </div>
+      </div>
 
       <!-- LG 카운터 -->
       <div class="tool open" id="toolLg">
@@ -1435,9 +1535,11 @@ body.authed .gate{display:none !important}
 </div>
 
 <script id="data" type="application/json">__DATA_JSON__</script>
+<script id="panels" type="application/json">__PANELS_JSON__</script>
 <script>
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
+const PANELS = JSON.parse(document.getElementById('panels').textContent);
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const norm = s => String(s || '').toUpperCase().replace(/\s+/g, '');
@@ -2244,13 +2346,13 @@ function bindAiResult(){
   const fw = $('[data-ai-4way]', $('#aiResult'));
   if (fw) fw.addEventListener('click', () => {
     const n = (ai.result && ai.result.leds || []).length;
-    const tool = $('#toolSam');
+    const tool = $('#toolPanel');
     if (tool){
       tool.classList.add('open');
-      sam.form = n >= 5 ? '4WAY5' : '4WAY4'; sam.icons = []; sam.disp = null;
-      samRender();
+      PNL.br = 'samsung'; PNL.md = n >= 5 ? 'sam-4way5' : 'sam-4way4';
+      pnlClear(pnlModelObj()); pnlRenderBrands(); pnlRender();
       tool.scrollIntoView({ behavior:'smooth', block:'start' });
-      toast(n >= 5 ? '5개 램프 기준 조합기로 열었습니다' : '4개 램프 기준 조합기로 열었습니다');
+      toast(n >= 5 ? '5개 램프 표시판으로 열었습니다' : '4개 램프 표시판으로 열었습니다 — 깜빡이는 아이콘을 누르세요');
     }
   });
   $$('[data-adj]', $('#aiResult')).forEach(b => b.addEventListener('click', () => {
@@ -2860,6 +2962,241 @@ function initSam(){
   samRender();
 }
 
+/* ---- v16: 표시부 아이콘·램프 눌러서 찾기 ---- */
+const PNL = {br:'samsung', md:'sam-4way4', sel:new Set(), colors:new Set(), mode:null, interval:'2s', counts:{}, state:'off'};
+
+function pnlBrandObj(){ return PANELS.brands.find(b => b.id === PNL.br) || PANELS.brands[0]; }
+function pnlModelObj(){ const b = pnlBrandObj(); return b.models.find(m => m.id === PNL.md) || b.models[0]; }
+function pnlClear(model){
+  PNL.sel = new Set(); PNL.colors = new Set(); PNL.counts = {};
+  PNL.mode = null; PNL.interval = '2s';
+  PNL.state = (model && model.states) ? model.states[0].k : 'off';
+}
+function pnlSourceHTML(model){
+  const s = PANELS.sources[model.source];
+  const ph = pnlBrandObj().phone || '';
+  let out = '';
+  if (s) out += s.url
+    ? `출처: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`
+    : `출처: ${esc(s.label)}`;
+  if (ph) out += (out ? ' · ' : '') + `고객센터 ${esc(ph)}`;
+  if (s && s.checked) out += ` · ${esc(s.checked)} 확인`;
+  return out;
+}
+function pnlRenderBrands(){
+  $('#pnlBrands').innerHTML = PANELS.brands.map(b =>
+    `<button data-pbrand="${b.id}" class="${b.id===PNL.br?'on':''}">${esc(b.name)}</button>`).join('');
+}
+function pnlRenderModels(){
+  const b = pnlBrandObj();
+  $('#pnlModels').innerHTML = b.models.map(m =>
+    `<button data-pmodel="${m.id}" class="${m.id===PNL.md?'on':''}">${esc(m.label)}</button>`).join('');
+}
+
+/* 표시판 그리기 */
+function pnlStageHTML(model){
+  if (model.kind === 'icons'){
+    const n = model.slots.length, arc = model.layout === 'arc';
+    const lc = model.lampColor || 'green';
+    const items = model.slots.map((s, i) => {
+      const off = arc ? Math.round(Math.pow(Math.abs((n-1)/2 - i), 2) * 5) : 0;
+      const pos = arc ? `left:${((i+0.5)/n*100).toFixed(2)}%;top:${off}px` : `transform:translateY(${off}px)`;
+      return `<button class="picon c-${lc}${PNL.sel.has(s.k)?' on':''}" data-pk="${s.k}" style="${pos}">
+        <svg><use href="#${s.icon}"/></svg><span class="plabel">${esc(s.label)}</span><i class="plamp"></i></button>`;
+    }).join('');
+    return `<div class="pdisp">
+      <div class="pdisp-head"><span>${esc(model.display)}</span><b>램프 ${n}개</b></div>
+      <div class="picons${arc?' arc':''}">${items}</div>
+      <p class="pnote">${esc(model.note)}</p>
+    </div>`;
+  }
+  if (model.kind === 'colors'){
+    const first = [...PNL.colors][0];
+    const hex = first ? (model.colors.find(c => c.k === first) || {}).hex : null;
+    const lamp = first
+      ? `<i class="${first}${PNL.mode==='steady'?' on steady':' on'}"></i>`
+      : `<i></i>`;
+    const chips = model.colors.map(c =>
+      `<button data-pc="${c.k}" class="${PNL.colors.has(c.k)?'on':''}"><i style="background:${c.hex}"></i>${esc(c.label)}</button>`).join('');
+    const modes = model.modes.map(m =>
+      `<button data-pmode="${m.k}" class="${PNL.mode===m.k?'on':''}">${esc(m.label)}</button>`).join('');
+    const iv = PNL.mode === 'blink' ? `<div class="pseg">${model.intervals.map(v =>
+      `<button data-piv="${v.k}" class="${PNL.interval===v.k?'on':''}">${esc(v.label)}</button>`).join('')}</div>` : '';
+    return `<div class="pdisp">
+      <div class="pdisp-head"><span>${esc(model.display)}</span><b>색 1개</b></div>
+      <div class="pglass">${lamp}</div>
+      <div class="plamp-row">${chips}</div>
+      <div class="pseg">${modes}</div>
+      ${iv}
+      <p class="pnote">${esc(model.note)}</p>
+    </div>`;
+  }
+  if (model.kind === 'tally'){
+    const tiles = model.tiles.map(t => {
+      const v = PNL.counts[t.k] || 0;
+      const col = t.color === 'red' ? 'red' : t.color === 'orange' ? 'orange' : 'green';
+      return `<button class="ptile" data-pt="${t.k}">
+        <span class="pt-d" data-pdec="${t.k}">−</span>
+        <span class="pt-l">${esc(t.label)}</span>
+        <span class="pt-s">${esc(t.sub || '')}</span>
+        <span class="pt-n ${col}">${v}</span></button>`;
+    }).join('');
+    const states = model.states ? `<div class="pstate">${model.states.map(s =>
+      `<button data-pst="${s.k}" class="${PNL.state===s.k?'on':''}">${esc(s.label)}</button>`).join('')}</div>` : '';
+    return `<div class="pdisp">
+      <div class="pdisp-head"><span>${esc(model.display)}</span><b>눌러서 세기</b></div>
+      <div class="ptally${model.tiles.length === 1 ? ' one' : ''}">${tiles}</div>
+      ${states}
+      <p class="pnote">${esc(model.note)}</p>
+    </div>`;
+  }
+  return `<div class="pdisp"><div class="pdisp-head"><span>${esc(model.display)}</span></div>
+    <p class="pnote">${esc(model.note)}</p></div>`;
+}
+
+/* 결과 카드 */
+function pnlCardHTML(badge, code, it, actions){
+  const steps = (it.field || []).map(s => `<li>${esc(s)}</li>`).join('');
+  const tel = (pnlBrandObj().phone || '').replace(/[^0-9]/g, '');  const off = it.official ? `<div class="pres-k">공식 안내</div><div class="pres-official">${esc(it.official)}</div>` : '';
+  const chk = it.check ? `<div class="pres-k">점검 포인트</div><div class="pres-official">${esc(it.check)}</div>` : '';
+  return `<div class="pres">
+    <div class="pres-top"><span class="pres-badge">${badge}</span><div class="pcause">${esc(it.cause || it.title)}</div></div>
+    ${code ? `<div class="pres-code">${esc(code)}</div>` : ''}
+    ${it.title && it.cause ? `<div class="pres-body" style="padding-top:2px"><div class="pres-official" style="color:#5A7570">${esc(it.title)}</div></div>` : ''}
+    <div class="pres-body">
+      ${off}${chk}
+      ${steps ? `<div class="pres-k">현장 1차 조치</div><ol class="pres-steps">${steps}</ol>` : ''}
+      <div class="pres-actions">
+        ${actions || ''}
+        ${tel ? `<a href="tel:${tel}"><svg><use href="#i-tel"/></svg>${esc(pnlBrandObj().phone)}</a>` : ''}
+        <button class="again" data-pnl-reset="1">다시</button>
+      </div>
+    </div>
+  </div>`;
+}
+function pnlNoneHTML(msg){
+  return `<div class="pnone">${msg}</div>`;
+}
+
+function pnlResultHTML(){
+  const model = pnlModelObj(), b = pnlBrandObj();
+  const badge = esc(b.name + ' · ' + model.label);
+  if (model.kind === 'info') return '';
+  if (model.kind === 'icons'){
+    if (!PNL.sel.size) return pnlNoneHTML('<b>위 표시판에서 지금 깜빡이는 아이콘을 눌러 주세요.</b> 같이 깜빡이거나 번갈아 깜빡이면 여러 개를 누르세요. 고장이 아닌 조합(필터·예약·제상)도 여기서 바로 확인됩니다.');
+    const key = [...PNL.sel].sort().join('|');
+    const hit = (model.patterns || []).find(p => p.all
+      ? model.slots.every(s => PNL.sel.has(s.k))
+      : (p.ids.length === PNL.sel.size && p.ids.slice().sort().join('|') === key));
+    if (!hit) return pnlNoneHTML('<b>이 조합은 공식 표에 없습니다.</b> 누른 아이콘을 다시 확인하거나 램프 개수(4개/5개)가 맞는지 보세요. 표에 없으면 모델명과 함께 고객센터로 문의하세요.');
+    return pnlCardHTML(badge, null, hit);
+  }
+  if (model.kind === 'colors'){
+    if (!PNL.colors.size || !PNL.mode) return pnlNoneHTML('<b>불 색과 상태를 먼저 고르세요.</b> 360 원형은 램프가 하나이고 색으로 구분합니다. 깜박이면 간격(2초/10초)까지 고르면 원인이 확정됩니다.');
+    const key = [...PNL.colors].sort().join('|');
+    const hit = (model.patterns || []).find(p => p.mode === PNL.mode
+      && p.colors.slice().sort().join('|') === key
+      && (!p.interval || PNL.mode !== 'blink' || p.interval === PNL.interval));
+    if (!hit) return pnlNoneHTML('<b>이 색·상태 조합은 공식 표에 없습니다.</b> 색을 하나만 골랐는지, 번갈아 깜박이면 색을 2~4개 골랐는지 확인하세요.표에 없으면 모델명과 함께 고객센터로 문의하세요.');
+    return pnlCardHTML(badge, null, hit);
+  }
+  if (model.kind === 'tally'){
+    if (model.build === 'lgDigits'){
+      const h = PNL.counts.hundreds || 0, t = PNL.counts.tens || 0, o = PNL.counts.ones || 0;
+      if (!h && !t && !o) return pnlNoneHTML('<b>자리별로 깜박인 횟수를 세어 넣으세요.</b> 자리마다 램프 색(간격)이 다르니, 같은 색이 몇 번 깜박였는지 보고 그 자리에 넣으면 됩니다.');
+      const code = 'CH' + (h ? String(h) + String(t) + String(o) : String(t) + String(o));
+      const ent = DATA.entries.find(e => (e.codes || []).indexOf(code) >= 0);
+      if (!ent) return `<div class="pres"><div class="pres-top"><span class="pres-badge">${badge}</span><div class="pcause">읽은 코드 ${esc(code)}</div></div>
+        <div class="pres-code">${esc(code)}</div><div class="pres-body"><div class="pres-official">이 코드는 앱 표에 없습니다. 자리·횟수를 다시 확인하고, 모델명과 함께 고객센터로 문의하세요.</div>
+        <div class="pres-actions"><a href="tel:15447777"><svg><use href="#i-tel"/></svg>${esc(b.phone)}</a><button class="again" data-pnl-reset="1">다시</button></div></div></div>`;
+      return `<div class="pres">
+        <div class="pres-top"><span class="pres-badge">${badge}</span><div class="pcause">${esc(ent.cause)}</div></div>
+        <div class="pres-code">${esc(code)}</div>
+        <div class="pres-body">
+          <div class="pres-k">점검 포인트</div><div class="pres-official">${esc(ent.check)}</div>
+          ${ent.reset ? `<div class="pres-k">리셋</div><div class="pres-official">${esc(ent.reset)}</div>` : ''}
+          <div class="pres-actions">
+            <button class="go" data-pnl-open="${esc(ent.id)}">상세 점검 보기</button>
+            <a href="tel:15447777"><svg><use href="#i-tel"/></svg>${esc(b.phone)}</a>
+            <button class="again" data-pnl-reset="1">다시</button>
+          </div>
+        </div></div>`;
+    }
+    if (model.build === 'carrierLamps'){
+      const hits = model.tiles.filter(t => (PNL.counts[t.k] || 0) > 0)
+        .map(t => ({ code: t.k + PNL.counts[t.k], it: (model.lampTable || {})[t.k + PNL.counts[t.k]] }));
+      if (!hits.length) return pnlNoneHTML('<b>LED 색과 점멸 횟수를 눌러 넣으세요.</b> 0.5초 간격으로 점멸하고 3초 쉬었다가 반복합니다. 녹색은 E계열, 주황은 F계열입니다.');
+      return hits.map(h => h.it
+        ? pnlCardHTML(badge, h.code, { cause: h.it.cause, field: [h.it.field] })
+        : pnlNoneHTML(`<b>${esc(h.code)} 는 표에 없습니다.</b> 횟수를 다시 세어 보세요(녹색 1~8회, 주황 1~4회).`)).join('');
+    }
+    if (model.build === 'carrierMatrix'){
+      const n = PNL.counts.op || 0;
+      if (!n) return pnlNoneHTML('<b>운전램프가 몇 번 깜박였는지 세어 넣고, 타이머램프 상태를 고르세요.</b> 횟수만으로 코드를 짐작하면 틀립니다(7회는 E7이 아니라 EC).');
+      const key = n + '|' + PNL.state;
+      const it = (model.lampTable || {})[key];
+      if (!it) return pnlNoneHTML(`<b>운전램프 ${n}회 · ${esc((model.states.find(s => s.k === PNL.state) || {}).label || '')} 조합은 표에 없습니다.</b> 8회는 대응 코드가 없으니 다시 세어 보세요. 모델·연식에 따라 표가 다를 수 있습니다.`);
+      return pnlCardHTML(badge, it.code, { cause: it.cause, field: [it.field] });
+    }
+  }
+  return '';
+}
+function pnlRenderInfoCards(model){
+  return (model.cards || []).map(c => `<div class="pcard"><b>${esc(c.t)}</b><p>${esc(c.b)}</p></div>`).join('');
+}
+function pnlRender(){
+  const model = pnlModelObj();
+  $('#pnlModels').innerHTML = '';
+  pnlRenderModels();
+  const cards = model.kind === 'info' ? pnlRenderInfoCards(model) : '';
+  $('#pnlStage').innerHTML = pnlStageHTML(model) + cards;
+  $('#pnlResult').innerHTML = pnlResultHTML();
+  $('#pnlSrc').innerHTML = pnlSourceHTML(model)
+    + (model.kind === 'info' ? '' : ' · 표시부 모양은 제품 연식에 따라 다를 수 있습니다. 같은 아이콘·램프라도 모델명으로 최종 확인하세요.');
+}
+function initPanel(){
+  $('#pnlBrands').addEventListener('click', e => {
+    const b = e.target.closest('[data-pbrand]'); if (!b) return;
+    PNL.br = b.dataset.pbrand;
+    const first = pnlBrandObj().models[0];
+    PNL.md = first.id; pnlClear(first);
+    pnlRenderBrands(); pnlRender();
+  });
+  $('#pnlModels').addEventListener('click', e => {
+    const m = e.target.closest('[data-pmodel]'); if (!m) return;
+    PNL.md = m.dataset.pmodel; pnlClear(pnlModelObj()); pnlRender();
+  });
+  $('#pnlStage').addEventListener('click', e => {
+    const model = pnlModelObj();
+    const pk = e.target.closest('[data-pk]');
+    if (pk){ const k = pk.dataset.pk; PNL.sel.has(k) ? PNL.sel.delete(k) : PNL.sel.add(k); pnlRender(); return; }
+    const pc = e.target.closest('[data-pc]');
+    if (pc){ const k = pc.dataset.pc; PNL.colors.has(k) ? PNL.colors.delete(k) : PNL.colors.add(k); pnlRender(); return; }
+    const pm = e.target.closest('[data-pmode]');
+    if (pm){ PNL.mode = pm.dataset.pmode; pnlRender(); return; }
+    const pi = e.target.closest('[data-piv]');
+    if (pi){ PNL.interval = pi.dataset.piv; pnlRender(); return; }
+    const pst = e.target.closest('[data-pst]');
+    if (pst){ PNL.state = pst.dataset.pst; pnlRender(); return; }
+    const dec = e.target.closest('[data-pdec]');
+    if (dec){ const k = dec.dataset.pdec, t = (model.tiles || []).find(x => x.k === k) || {};
+      PNL.counts[k] = Math.max(t.min || 0, (PNL.counts[k] || 0) - 1); pnlRender(); return; }
+    const pt = e.target.closest('[data-pt]');
+    if (pt){ const k = pt.dataset.pt, t = (model.tiles || []).find(x => x.k === k) || {};
+      const max = t.max || 9, min = t.min || 0;
+      PNL.counts[k] = (PNL.counts[k] || 0) >= max ? min : (PNL.counts[k] || 0) + 1; pnlRender(); return; }
+  });
+  $('#pnlResult').addEventListener('click', e => {
+    const r = e.target.closest('[data-pnl-reset]');
+    if (r){ pnlClear(pnlModelObj()); pnlRender(); return; }
+    const op = e.target.closest('[data-pnl-open]');
+    if (op){ const t = DATA.entries.find(x => x.id === op.dataset.pnlOpen); if (t) openSheet(t); }
+  });
+  pnlClear(pnlModelObj());
+  pnlRenderBrands();
+  pnlRender();
+}
+
 /* ---- 캐리어 · 위니아 안내 / 촬영 6단계 ---- */
 function initEtc(){
   const rows = DATA.led.carrierLamp;
@@ -3425,6 +3762,7 @@ renderList();
 initAi();
 initLg();
 initSam();
+initPanel();
 initEtc();
 initDx();
 initPromo();

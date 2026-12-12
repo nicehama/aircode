@@ -11,6 +11,8 @@ assets = os.path.join(here, 'assets')
 
 data = open(os.path.join(here, 'aircon_codes.json'), encoding='utf-8').read()
 json.loads(data)  # 유효성 검증
+panels = open(os.path.join(here, 'led_panels.json'), encoding='utf-8').read()
+json.loads(panels)  # 유효성 검증
 tpl = open(os.path.join(here, 'app_template.html'), encoding='utf-8').read()
 
 
@@ -20,6 +22,7 @@ def b64(path):
 
 
 out_html = tpl.replace('__DATA_JSON__', data)
+out_html = out_html.replace('__PANELS_JSON__', panels)
 out_html = out_html.replace('__SITE_URL__', SITE_URL)
 
 icon_svg = os.path.join(assets, 'icon.svg')

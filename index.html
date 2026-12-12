@@ -256,6 +256,88 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;p
 .lampchips{display:flex;flex-wrap:wrap;gap:6px}
 .lampchip{font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:9px;padding:6px 8px;line-height:1.35;background:#fff;color:var(--ink2);text-align:left}
 .lampchip.on{background:#0F2E38;border-color:#0F2E38;color:#fff}
+/* ---------- v16: 표시부 아이콘·램프 눌러서 찾기 ---------- */
+.plchips{display:flex;flex-wrap:wrap;gap:5px;margin:-4px 0 11px}
+.plchips button{font-size:11px;font-weight:700;letter-spacing:-.2px;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:9px;padding:7px 9px;line-height:1.25}
+.plchips button.on{background:#0F2E38;border-color:#0F2E38;color:#fff}
+.pdisp{position:relative;border-radius:16px;padding:15px 12px 12px;background:linear-gradient(168deg,#333B42 0%,#232B31 58%,#1A2126 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden}
+.pdisp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pdisp-head span{font-size:10px;color:#93A7AE;letter-spacing:-.1px;line-height:1.35}
+.pdisp-head b{font-size:10.5px;color:#CFE0E4;background:rgba(255,255,255,.08);border-radius:6px;padding:2px 7px;font-weight:700;flex:none}
+.picons{display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:2px 0 2px;min-height:80px}
+.picons.arc{padding-top:4px;position:relative;display:block;height:100px}
+.picons.arc .picon{position:absolute;width:23%;transform:translateX(-50%)}
+.picon{flex:1;max-width:78px;background:none;border:0;display:grid;place-items:center;gap:5px;padding:6px 1px 2px;color:#93A7AE;transition:transform .08s ease}
+.picon:active{transform:scale(.96)}
+.picon svg{width:26px;height:26px;color:#B7C6CC}
+.picon .plabel{font-size:9.5px;font-weight:700;letter-spacing:-.3px;color:#9FB0B6;white-space:nowrap;line-height:1}
+.picon .plamp{width:10px;height:10px;border-radius:50%;background:#4A585F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:.12s}
+.picon.on svg{color:#EAFFF6}
+.picon.on .plabel{color:#EAFFF6}
+.picon.on .plamp{animation:plblink 1.05s ease-in-out infinite}
+.picon.lit .plamp{animation:none}
+.picon.c-green.on .plamp{background:#5BFFA8;box-shadow:0 0 10px 3px rgba(91,255,168,.65)}
+.picon.c-orange.on .plamp{background:#FFB84D;box-shadow:0 0 10px 3px rgba(255,184,77,.6)}
+.picon.c-red.on .plamp{background:#FF6B6B;box-shadow:0 0 10px 3px rgba(255,107,107,.6)}
+.picon.c-blue.on .plamp{background:#5FB2FF;box-shadow:0 0 10px 3px rgba(95,178,255,.6)}
+.picon.c-sky.on .plamp{background:#33B5E5;box-shadow:0 0 10px 3px rgba(51,181,229,.65)}
+.picon.c-lime.on .plamp{background:#8FCF3F;box-shadow:0 0 10px 3px rgba(143,207,63,.6)}
+@keyframes plblink{0%,49%{opacity:1}50%,100%{opacity:.18}}
+.plamp-row{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.plamp-row button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:7px 10px;color:#CFE0E4;font-size:11px;font-weight:700}
+.plamp-row button i{width:11px;height:11px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.plamp-row button.on{border-color:#5BFFA8;background:rgba(91,255,168,.14)}
+.pglass{width:104px;height:104px;border-radius:50%;margin:2px auto 0;display:grid;place-items:center;border:2px solid rgba(255,255,255,.13);position:relative}
+.pglass i{width:26px;height:26px;border-radius:50%;background:#4A585F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:.15s}
+.pglass i.on{animation:plblink 1.05s ease-in-out infinite}
+.pglass i.on.sky{background:#33B5E5;box-shadow:0 0 18px 6px rgba(51,181,229,.55)}
+.pglass i.on.lime{background:#8FCF3F;box-shadow:0 0 18px 6px rgba(143,207,63,.5)}
+.pglass i.on.blue{background:#2F6BE0;box-shadow:0 0 18px 6px rgba(47,107,224,.55)}
+.pglass i.on.red{background:#D93636;box-shadow:0 0 18px 6px rgba(217,54,54,.55)}
+.pglass i.on.steady{animation:none}
+.pseg{display:flex;gap:5px;margin-top:11px}
+.pseg button{flex:1;font-size:10.5px;font-weight:700;color:#9FB0B6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:7px 2px;white-space:nowrap}
+.pseg button.on{background:#5BFFA8;border-color:#5BFFA8;color:#06301F}
+.pnote{font-size:10.5px;color:#93A7AE;line-height:1.55;margin-top:10px}
+.ptally{display:flex;gap:8px;margin-top:4px}
+.ptally.one .ptile{flex:0 0 58%;margin:0 auto}
+.ptally .ptile{flex:1;border-radius:13px;padding:21px 5px 9px;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#DCEAEE;position:relative}
+.ptally .ptile:active{filter:brightness(1.15)}
+.ptally .pt-l{display:block;font-size:10px;font-weight:700;color:#A9BCC2;line-height:1.25}
+.ptally .pt-s{display:block;font-size:9px;color:#8195A0;margin-top:2px;line-height:1.2}
+.ptally .pt-n{font-family:ui-monospace,Menlo,monospace;font-size:27px;font-weight:800;line-height:1.15;margin-top:3px}
+.ptally .pt-d{position:absolute;top:4px;right:5px;width:19px;height:19px;border-radius:6px;background:rgba(255,255,255,.1);color:#CFE0E4;font-size:13px;font-weight:700;display:grid;place-items:center;line-height:1}
+.ptally .pt-n.red{color:#FF8B8B}
+.ptally .pt-n.green{color:#6BFFB4}
+.ptally .pt-n.orange{color:#FFC169}
+.pstate{display:flex;gap:5px;margin-top:9px}
+.pstate button{flex:1;font-size:10.5px;font-weight:700;color:#9FB0B6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:7px 2px}
+.pstate button.on{background:#FFC169;border-color:#FFC169;color:#3A2600}
+.pcard{border:1px solid #E4EDEF;border-radius:12px;padding:11px 12px;margin-top:9px;background:#fff}
+.pcard b{display:block;font-size:12px;color:#123;margin-bottom:3px}
+.pcard p{font-size:11.5px;color:#4F666C;line-height:1.55}
+.pres{margin-top:11px;border-radius:14px;overflow:hidden;border:1px solid #CFE7E2;background:#F4FCFA;animation:fade .2s}
+.pres-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:11px 12px 0}
+.pres-top .pcause{font-size:13px;font-weight:800;color:#0A2E3A;letter-spacing:-.3px;line-height:1.35}
+.pres-badge{font-size:9.5px;font-weight:800;color:#0B6E6E;background:#D6F0EB;border-radius:6px;padding:2px 6px}
+.pres-code{font-family:ui-monospace,Menlo,monospace;font-size:22px;font-weight:800;color:#0A2E3A;padding:0 12px;margin-top:2px}
+.pres-body{padding:8px 12px 12px}
+.pres-k{font-size:10px;font-weight:800;color:#0B6E6E;letter-spacing:.3px;margin-top:9px}
+.pres-official{font-size:11.5px;color:#3F5A57;line-height:1.55;margin-top:3px}
+.pres-steps{margin:4px 0 0;padding:0;list-style:none;counter-reset:ps}
+.pres-steps li{counter-increment:ps;position:relative;padding-left:19px;font-size:11.8px;color:#20403D;line-height:1.55;margin-top:3px}
+.pres-steps li::before{content:counter(ps);position:absolute;left:0;top:1px;width:14px;height:14px;border-radius:50%;background:#0B6E6E;color:#fff;font-size:9px;font-weight:800;display:grid;place-items:center}
+.pres-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.pres-actions button,.pres-actions a{flex:1;min-width:92px;height:34px;border-radius:9px;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;white-space:nowrap}
+.pres-actions a{font-size:11px}
+.pres-actions .go{background:var(--primary);color:#fff}
+.pres-actions .again{background:#E6F0EF;color:#0B6E6E}
+.pres-actions a{background:#FDECEC;color:#B91C1C}
+.pres-actions a svg{width:13px;height:13px}
+.pnone{margin-top:10px;border:1px dashed #D6C7A8;background:#FFFBF2;border-radius:11px;padding:10px 12px;font-size:11.5px;color:#7A5A20;line-height:1.55}
+.pnone b{color:#5C4210}
+.psrc{font-size:10px;color:var(--muted);line-height:1.5;margin-top:10px}
+.psrc a{color:#0B6E6E;text-decoration:underline;text-underline-offset:2px}
 .ledtable{width:100%;border-collapse:collapse;font-size:11.5px}
 .ledtable th{text-align:left;font-size:10.5px;color:var(--muted);font-weight:700;padding:6px 4px;border-bottom:1px solid var(--line)}
 .ledtable td{padding:7px 4px;border-bottom:1px solid #F0F4F5;vertical-align:top;line-height:1.45}
@@ -768,6 +850,8 @@ body.authed .gate{display:none !important}
     <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.2 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2.8-6 6-10Z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
     <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 9.8c0-3 1-5 3-5s2.4 4-1 6.2M14.2 13c2.6 1.6 3.2 3.8 1.8 5-1.6 1.3-4.2-1.4-2-5M9.8 13c-2.6 1.6-3.2 3.8-1.8 5 1.6 1.3 4.2-1.4 2-5M12 9.8c0-3-1-5-3-5s-2.4 4 1 6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 8c2.2 0 2.2 2 4.5 2S9.7 8 12 8s2.2 2 4.5 2S18.8 8 21 8M3 14c2.2 0 2.2 2 4.5 2S9.7 14 12 14s2.2 2 4.5 2S18.8 14 21 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-broom" viewBox="0 0 24 24"><path d="M14.5 3.5 10 8M9 8.6l6.4 6.4M7.6 10c-1.6.6-2.7 2.1-2.9 3.9-.2 2 .6 4 2 5.6l1.3 1.4 8.6-8.6-1.4-1.3c-1.6-1.5-3.6-2.2-5.6-2-1 0-1.6.4-2 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m9.4 12.5-2.1 2.1M12 15.2l-2.1 2.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".65"/></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16" stroke="currentColor" stroke-width="1.2" opacity=".7"/></symbol>
     <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.5 6.5a7 7 0 1 0 9 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
@@ -901,6 +985,22 @@ body.authed .gate{display:none !important}
       </div>
 
             <div class="sec-head"><div class="sec-title"><span class="num">2</span>직접 찾기</div><div class="sec-sub">AI 없이도 바로</div></div>
+
+      <!-- 표시부 아이콘·램프 눌러서 찾기 (v16) -->
+      <div class="tool open" id="toolPanel">
+        <button class="tool-head" data-toggle="toolPanel">
+          <span class="tool-ico"><svg><use href="#i-bulb"/></svg></span>
+          <span class="tool-tt"><b>표시부 아이콘·램프 눌러서 찾기</b><span>깜빡이는 아이콘을 톡톡 — 코드·원인·현장 조치</span></span>
+          <span class="chev2"><svg><use href="#i-down"/></svg></span>
+        </button>
+        <div class="tool-body">
+          <div class="seg" id="pnlBrands"></div>
+          <div class="plchips" id="pnlModels"></div>
+          <div id="pnlStage"></div>
+          <div id="pnlResult"></div>
+          <p class="psrc" id="pnlSrc"></p>
+        </div>
+      </div>
 
       <!-- LG 카운터 -->
       <div class="tool open" id="toolLg">
@@ -13992,9 +14092,721 @@ body.authed .gate{display:none !important}
   "fcu": "팬코일 전용 차단기를 내렸다 올린 뒤, 냉온수 공급과 밸브 개방 상태를 함께 확인합니다. 표시등이 정상인데 바람이 안 시원하면 설비(냉온수)를 먼저 봅니다."
  }
 }</script>
+<script id="panels" type="application/json">{
+  "updated": "2026-12-12",
+  "title": "표시부 아이콘·램프 눌러서 찾기",
+  "howto": [
+    "① 브랜드와 제품 형태(4WAY·1WAY·360·벽걸이·스탠드)를 고릅니다.",
+    "② 현장 표시부에서 실제로 깜빡이는 아이콘·램프를 손가락으로 톡톡 누릅니다. 같이 깜빡이면 여러 개를 누르세요.",
+    "③ 원인·공식 조치·현장 1차 조치가 바로 뜹니다. 조치 후 [다시]로 지우고 재확인합니다."
+  ],
+  "sources": {
+    "ssvc-25156": {
+      "label": "삼성전자서비스 — 천장형, 화면 표시부(디스플레이) 램프가 깜박입니다 (360·4WAY 4개/5개·1WAY 표)",
+      "url": "https://www.samsungsvc.co.kr/solution/25156",
+      "checked": "2026-12-12"
+    },
+    "ssvc-4535234": {
+      "label": "삼성전자서비스 — 물결(운전)·바둑판(필터)·빗자루(청소)·시계(예약) 램프가 깜박거려요 (벽걸이·스탠드 표)",
+      "url": "https://www.samsungsvc.co.kr/solution/4535234",
+      "checked": "2026-12-12"
+    },
+    "lg-gscs": {
+      "label": "LG전자 고객지원 — [LG 에어컨 에러코드] 에어컨 LED 램프가 깜박거려요 (1WAY 1램프·4WAY 1램프·4램프 표시 규칙)",
+      "url": "https://gscs.lge.com/gscs/collpack/contents/readChatbotContents.do?contentsId=20150359010573&corporation=LGEKR",
+      "checked": "2026-12-12"
+    },
+    "lg-news": {
+      "label": "LG전자 뉴스룸 — 작동 정지 후에도 깜박거리는 천장형 에어컨(자동 건조·필터 알림 색, 자리별 점멸 시간)",
+      "url": "https://www.lge.co.kr/story/newsroom/197427",
+      "checked": "2026-12-12"
+    },
+    "car-service": {
+      "label": "캐리어 천장 카세트형 서비스 매뉴얼 — 자기진단(실내기 리모컨 수신부 녹색 E1~E8·주황 F1~F4, 0.5초 점멸·3초 쉼 반복)",
+      "url": "",
+      "checked": "2026-12-12"
+    },
+    "car-care": {
+      "label": "오텍캐리어 고객센터 '스스로 제품 점검' — 에어컨·냉난방기 표시 안내(운전램프 5회·타이머 적색 점멸·ER45/46·ER·LO/HI)",
+      "url": "https://www.carrier.co.kr",
+      "checked": "2026-12-12"
+    },
+    "car-fmcc": {
+      "label": "캐리어 FMCC 계열(CSV-A·CSF-A·ARC·KSF 등) 서비스 자료 — 운전램프 점멸 횟수 × 타이머램프 상태 대응표",
+      "url": "",
+      "checked": "2026-12-12"
+    }
+  },
+  "brands": [
+    {
+      "id": "samsung",
+      "name": "삼성전자",
+      "phone": "1588-3366",
+      "models": [
+        {
+          "id": "sam-4way4",
+          "label": "천장형 4WAY · 램프 4개",
+          "kind": "icons",
+          "layout": "arc",
+          "display": "카세트 모서리 표시부 · 램프 4개 (바둑판·시계·물방울·전원 순)",
+          "lampColor": "green",
+          "note": "4WAY는 램프 개수에 따라 같은 조합도 뜻이 다릅니다. 표시부 램프가 4개면 이 표, 5개면 [4WAY · 램프 5개]를 고르세요.",
+          "source": "ssvc-25156",
+          "slots": [
+            {"k": "grid", "label": "바둑판(필터)", "icon": "i-grid"},
+            {"k": "clock", "label": "시계(예약)", "icon": "i-clock"},
+            {"k": "drop", "label": "물방울(제상)", "icon": "i-drop"},
+            {"k": "power", "label": "전원(운전)", "icon": "i-power"}
+          ],
+          "patterns": [
+            {
+              "ids": ["drop"],
+              "title": "물방울(제상)만 깜박",
+              "cause": "실내 온도 측정 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["전원 차단기 1분 리셋", "실내온도 센서 커넥터 체결·삽입 깊이 확인", "센서 저항 측정 후 모델 서비스 값과 대조, 다르면 센서 교체"]
+            },
+            {
+              "ids": ["power", "drop"],
+              "title": "전원 + 물방울(제상) 깜박",
+              "cause": "실내기 열교환기로 가는 배관 표면 온도 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["전원 차단기 1분 리셋", "배관 온도센서 클립 체결·삽입 깊이 확인", "저항 측정 후 센서 교체 검토"],
+              "pick": true
+            },
+            {
+              "ids": ["fan"],
+              "title": "바람개비(송풍)만 깜박",
+              "cause": "실내기 팬모터 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["전원 차단기 1분 리셋", "전원 차단 후 팬을 손으로 돌려 구속·이물 확인", "팬모터 커넥터 체결 확인, 반복되면 모터 교체 검토"]
+            },
+            {
+              "ids": ["power", "clock"],
+              "title": "전원 + 시계(예약) 깜박",
+              "cause": "실외기 실외 온도 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["실외기 주변 적재물 정리·환기", "전원 차단기 1분 리셋", "실외온도 센서 커넥터·결빙 확인"]
+            },
+            {
+              "ids": ["drop", "clock"],
+              "title": "물방울(제상) + 시계(예약) 깜박",
+              "cause": "실내기와 실외기가 서로 신호를 주고받지 못함(통신 불량)",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["실외기 전원 차단기가 올라가 있는지 확인", "전원 차단기 1분 리셋", "실내외 통신선 단선·극성(A/B)·단자 조임 확인"]
+            },
+            {
+              "ids": ["drop", "clock", "grid"],
+              "title": "물방울 + 시계 + 바둑판 깜박",
+              "cause": "실외기 센서 및 과부하 보호 동작",
+              "official": "실외기 주변 바람을 막는 장애물 정리(실외기실 갤러리 창 완전 개방) 후 전원 차단기를 내렸다가 1분 후 재투입",
+              "field": ["실외기 앞 적재물·갤러리 창 정리", "전원 차단기 1분 리셋", "반복되면 실외기 센서·팬·방열 상태 점검"]
+            },
+            {
+              "ids": ["clock", "grid"],
+              "title": "시계(예약) + 바둑판(필터) 깜박",
+              "cause": "실내기 내부 워터펌프 또는 물높이(플로트) 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["누수 위험 먼저 확인(천장·물받이)", "전원 차단기 1분 리셋", "배수팬 물·펌프 동작·플로트 이물 확인"]
+            },
+            {
+              "ids": ["grid", "clock", "drop", "power"],
+              "title": "전체 램프가 한꺼번에 깜박",
+              "all": true,
+              "cause": "입력된 설정값 오류(불안정 전원·정전)",
+              "official": "리모컨 옵션 재입력, 실내기 모델명 확인 후 고객센터(1588-3366) 문의",
+              "field": ["전원 차단기 1분 리셋", "리모컨 옵션 재입력", "모델명 확인 후 고객센터 접수"]
+            },
+            {
+              "ids": ["power", "drop", "grid"],
+              "title": "전원 + 물방울 + 바둑판 깜박",
+              "cause": "내부 회로기판 이상",
+              "official": "실내기 모델명 확인 후 고객센터(1588-3366) 문의",
+              "field": ["전원 차단기 1분 리셋", "표시·메인 기판 커넥터 체결과 탄 자국·부풀음 육안 확인", "모델명 확인 후 고객센터 접수"]
+            }
+          ]
+        },
+        {
+          "id": "sam-4way5",
+          "label": "천장형 4WAY · 램프 5개",
+          "kind": "icons",
+          "layout": "arc",
+          "display": "카세트 표시부 · 램프 5개 (전원이 더해진 5개 제품)",
+          "lampColor": "green",
+          "note": "램프 5개 제품은 전원 램프가 하나 더 있습니다. 4개 제품과 같은 아이콘이라도 뜻이 다르니 램프 개수를 먼저 세세요.",
+          "source": "ssvc-25156",
+          "slots": [
+            {"k": "grid", "label": "바둑판(필터)", "icon": "i-grid"},
+            {"k": "clock", "label": "시계(예약)", "icon": "i-clock"},
+            {"k": "fan", "label": "바람개비(송풍)", "icon": "i-fan"},
+            {"k": "drop", "label": "물방울(제상)", "icon": "i-drop"},
+            {"k": "power", "label": "전원(운전)", "icon": "i-power"}
+          ],
+          "patterns": [
+            {
+              "ids": ["clock"],
+              "title": "시계(예약)만 깜박",
+              "cause": "실내 온도 측정 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["전원 차단기 1분 리셋", "실내온도 센서 커넥터 체결 확인", "저항 측정 후 센서 교체 검토"]
+            },
+            {
+              "ids": ["power", "clock"],
+              "title": "전원 + 시계(예약) 깜박",
+              "cause": "실내기 열교환기 배관 표면 온도 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["전원 차단기 1분 리셋", "배관 온도센서 클립·삽입 깊이 확인", "저항 측정 후 센서 교체 검토"]
+            },
+            {
+              "ids": ["fan"],
+              "title": "바람개비(송풍)만 깜박",
+              "cause": "실내기 팬모터(송풍모터) 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["전원 차단기 1분 리셋", "전원 차단 후 팬 구속·이물 확인", "팬모터 커넥터 체결 확인"]
+            },
+            {
+              "ids": ["drop", "clock"],
+              "title": "물방울(제상) + 시계(예약) 깜박",
+              "cause": "실외기 실외 온도 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["실외기 주변 정리·환기", "전원 차단기 1분 리셋", "실외온도 센서 커넥터·결빙 확인"]
+            },
+            {
+              "ids": ["clock", "fan"],
+              "title": "시계(예약) + 바람개비(송풍) 깜박",
+              "cause": "실내기와 실외기 통신 불량",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["실외기 전원 확인", "전원 차단기 1분 리셋", "실내외 통신선 단선·극성 확인"]
+            },
+            {
+              "ids": ["clock", "fan", "grid"],
+              "title": "시계 + 바람개비 + 바둑판 깜박",
+              "cause": "실외기 센서 및 과부하 보호 동작",
+              "official": "실외기 주변 정리 후 전원 차단기를 내렸다가 1분 후 재투입",
+              "field": ["실외기 환기 확보", "전원 차단기 1분 리셋", "실외기 센서·팬 점검"]
+            },
+            {
+              "ids": ["fan", "grid"],
+              "title": "바람개비(송풍) + 바둑판(필터) 깜박",
+              "cause": "실내기 워터펌프 또는 물높이 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["누수 위험 확인", "전원 차단기 1분 리셋", "배수 계통(펌프·플로트·호스) 점검"]
+            },
+            {
+              "ids": ["power", "clock", "fan", "grid"],
+              "title": "전원 + 시계 + 바람개비 + 바둑판 깜박",
+              "cause": "내부 회로기판 이상",
+              "official": "실내기 모델명 확인 후 고객센터(1588-3366) 문의",
+              "field": ["전원 차단기 1분 리셋", "표시·메인 기판 커넥터·탄 자국 확인", "모델명 확인 후 고객센터 접수"]
+            },
+            {
+              "ids": ["grid", "clock", "fan", "drop", "power"],
+              "title": "전체 램프가 한꺼번에 깜박",
+              "all": true,
+              "cause": "입력된 설정값 오류(불안정 전원·정전)",
+              "official": "리모컨 옵션 재입력, 실내기 모델명 확인 후 고객센터(1588-3366) 문의",
+              "field": ["전원 차단기 1분 리셋", "리모컨 옵션 재입력", "모델명 확인 후 고객센터 접수"]
+            }
+          ]
+        },
+        {
+          "id": "sam-1way4",
+          "label": "천장형 1WAY · 램프 4개",
+          "kind": "icons",
+          "layout": "arc",
+          "display": "1WAY 카세트 표시부 · 램프 4개 (전원·시계·바람개비·바둑판)",
+          "lampColor": "green",
+          "note": "1WAY는 램프 4개 제품만 있습니다. 전원 램프가 녹색으로 표기된 조합이 있습니다.",
+          "source": "ssvc-25156",
+          "slots": [
+            {"k": "grid", "label": "바둑판(필터)", "icon": "i-grid"},
+            {"k": "clock", "label": "시계(예약)", "icon": "i-clock"},
+            {"k": "fan", "label": "바람개비(송풍)", "icon": "i-fan"},
+            {"k": "power", "label": "전원(녹색)", "icon": "i-power"}
+          ],
+          "patterns": [
+            {
+              "ids": ["fan"],
+              "title": "바람개비(송풍)만 깜박",
+              "cause": "실내기 팬모터(송풍모터) 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["전원 차단기 1분 리셋", "팬 구속·이물 확인", "팬모터 커넥터 체결 확인"]
+            },
+            {
+              "ids": ["fan", "grid"],
+              "title": "바람개비 + 바둑판 깜박",
+              "cause": "실내기 워터펌프 또는 물높이 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["누수 위험 확인", "전원 차단기 1분 리셋", "배수 계통 점검"]
+            },
+            {
+              "ids": ["clock", "fan", "grid"],
+              "title": "시계 + 바람개비 + 바둑판 깜박",
+              "cause": "실외기 센서 및 과부하 보호 동작",
+              "official": "실외기 주변 정리 후 전원 차단기를 내렸다가 1분 후 재투입",
+              "field": ["실외기 환기 확보", "전원 차단기 1분 리셋", "실외기 센서·팬 점검"]
+            },
+            {
+              "ids": ["clock", "fan"],
+              "title": "시계 + 바람개비 깜박",
+              "cause": "실내기와 실외기 통신 불량",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["실외기 전원 확인", "전원 차단기 1분 리셋", "통신선 단선·극성 확인"]
+            },
+            {
+              "ids": ["clock"],
+              "title": "시계(예약)만 깜박",
+              "cause": "실내 온도 측정 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["전원 차단기 1분 리셋", "실내온도 센서 커넥터 확인", "저항 측정"]
+            },
+            {
+              "ids": ["power", "fan"],
+              "title": "전원(녹색) + 바람개비 깜박",
+              "cause": "실외기 실외 온도 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["실외기 주변 정리", "전원 차단기 1분 리셋", "실외온도 센서 확인"]
+            },
+            {
+              "ids": ["power", "clock"],
+              "title": "전원(녹색) + 시계(예약) 깜박",
+              "cause": "실내기 열교환기 배관 표면 온도 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["전원 차단기 1분 리셋", "배관 센서 클립·삽입 깊이 확인", "저항 측정"]
+            },
+            {
+              "ids": ["grid", "clock", "fan", "power"],
+              "title": "전체 램프가 한꺼번에 깜박",
+              "all": true,
+              "cause": "입력된 설정값 오류(불안정 전원·정전)",
+              "official": "리모컨 옵션 재입력, 실내기 모델명 확인 후 고객센터(1588-3366) 문의",
+              "field": ["전원 차단기 1분 리셋", "리모컨 옵션 재입력", "모델명 확인 후 고객센터 접수"]
+            },
+            {
+              "ids": ["grid"],
+              "title": "바둑판(필터)만 깜박",
+              "cause": "냉방운전과 난방운전 동시 작동",
+              "official": "에어컨 운전 모드를 냉방 또는 난방으로 동일하게 맞춤(한쪽 제품을 끄고 운전모드 변경)",
+              "field": ["같은 실외기에 연결된 실내기 운전모드 확인", "모두 냉방 또는 모두 난방으로 통일", "그래도 반복되면 통신·기판 점검"]
+            }
+          ]
+        },
+        {
+          "id": "sam-360",
+          "label": "원형 360 카세트",
+          "kind": "colors",
+          "layout": "ring",
+          "display": "원형 카세트 표시부 · 색 램프 1개 (색+간격으로 구분)",
+          "colors": [
+            {"k": "sky", "label": "하늘색", "hex": "#33B5E5"},
+            {"k": "lime", "label": "연두색", "hex": "#8FCF3F"},
+            {"k": "blue", "label": "파란색", "hex": "#2F6BE0"},
+            {"k": "red", "label": "빨간색", "hex": "#D93636"}
+          ],
+          "modes": [
+            {"k": "steady", "label": "켜져 있음"},
+            {"k": "blink", "label": "깜박임"},
+            {"k": "alt", "label": "여러 색 번갈아 깜박"}
+          ],
+          "intervals": [
+            {"k": "2s", "label": "2초 간격"},
+            {"k": "10s", "label": "10초 간격"}
+          ],
+          "note": "360은 램프가 하나이고 색으로 구분합니다. 정전 직후·제상·필터·예약은 고장이 아닙니다.",
+          "source": "ssvc-25156",
+          "patterns": [
+            {
+              "colors": ["sky"],
+              "mode": "blink",
+              "interval": "2s",
+              "title": "하늘색 · 2초 간격 깜박",
+              "cause": "전원이 나갔다가 다시 들어온 상태",
+              "official": "고장이 아닙니다. 리모컨 전원 버튼을 눌러 다시 가동",
+              "field": ["고장 아님 — 리모컨 전원으로 재가동", "정전·차단기 조작 이력 확인"]
+            },
+            {
+              "colors": ["sky"],
+              "mode": "blink",
+              "interval": "10s",
+              "title": "하늘색 · 10초 간격 깜박",
+              "cause": "제상 운전 중(실외기 성에 제거)",
+              "official": "제상은 4~15분 걸리며 끝나면 자동으로 난방 복귀",
+              "field": ["난방 중이면 정상 — 4~15분 대기", "15분 넘게 복귀 없으면 실외기 센서·제상 점검"]
+            },
+            {
+              "colors": ["lime"],
+              "mode": "steady",
+              "title": "연두색 켜짐",
+              "cause": "필터 사용시간 알림",
+              "official": "먼지거름(극세) 필터 세척 후 리모컨에서 필터 리셋",
+              "field": ["필터 세척·건조 후 재장착", "리모컨 필터 리셋", "켜진 채 계속되면 표시부 리셋 확인"]
+            },
+            {
+              "colors": ["blue"],
+              "mode": "steady",
+              "title": "파란색 켜짐",
+              "cause": "예약 기능이 설정된 상태",
+              "official": "예약 기능 설정 여부 확인(고장 아님)",
+              "field": ["리모컨 예약 확인·해제", "고장 아님"]
+            },
+            {
+              "colors": ["sky", "lime", "blue", "red"],
+              "mode": "alt",
+              "title": "하늘·연두·파란·빨강 번갈아 깜박",
+              "cause": "스마트인스톨(시운전) 진행 중",
+              "official": "설치 직후에만 보이는 정상 표시. 진행률은 실외기 표시창",
+              "field": ["설치 직후 정상 — 시운전 완료까지 대기", "진행이 멈추면 실외기 표시창·통신 확인"]
+            },
+            {
+              "colors": ["sky", "lime", "red"],
+              "mode": "alt",
+              "title": "하늘·연두·빨강 번갈아 깜박",
+              "cause": "내부 회로기판 이상",
+              "official": "실내기 모델명 확인 후 고객센터(1588-3366) 문의",
+              "field": ["전원 차단기 1분 리셋", "표시·메인 기판 커넥터·탄 자국 확인", "모델명 확인 후 고객센터 접수"]
+            },
+            {
+              "colors": ["red"],
+              "mode": "blink",
+              "title": "빨간색 깜박",
+              "cause": "실내 온도 측정 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["전원 차단기 1분 리셋", "실내온도 센서 커넥터 확인", "저항 측정 후 교체 검토"]
+            },
+            {
+              "colors": ["blue"],
+              "mode": "blink",
+              "title": "파란색 깜박",
+              "cause": "실외기 센서·과부하 등 보호 동작",
+              "official": "실외기 주변 정리·환기 후 전원 차단기를 내렸다가 1분 후 재투입",
+              "field": ["실외기 환기 확보", "전원 차단기 1분 리셋", "실외기 센서·팬 점검"]
+            },
+            {
+              "colors": ["lime"],
+              "mode": "blink",
+              "title": "연두색 깜박",
+              "cause": "실내기와 실외기가 신호를 주고받지 못함(통신)",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["실외기 전원 확인", "전원 차단기 1분 리셋", "통신선 단선·극성 확인"]
+            },
+            {
+              "colors": ["lime", "red"],
+              "mode": "alt",
+              "title": "연두·빨강 번갈아 깜박",
+              "cause": "배관 표면 온도 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["전원 차단기 1분 리셋", "배관 센서 클립·삽입 깊이 확인", "저항 측정"]
+            },
+            {
+              "colors": ["blue", "red"],
+              "mode": "alt",
+              "title": "파란·빨강 번갈아 깜박",
+              "cause": "실내기 팬모터 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["전원 차단기 1분 리셋", "팬 구속·이물 확인", "팬모터 커넥터 확인"]
+            },
+            {
+              "colors": ["sky", "blue"],
+              "mode": "alt",
+              "title": "하늘·파란 번갈아 깜박",
+              "cause": "실내기 전원 연결부 내부 온도 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["전원 차단기 1분 리셋", "전원 단자 조임·발열 변색 확인", "센서 커넥터 확인"]
+            },
+            {
+              "colors": ["lime", "blue"],
+              "mode": "alt",
+              "title": "연두·파란 번갈아 깜박",
+              "cause": "배수펌프 또는 수위 감지 센서 이상",
+              "official": "에어컨 전원이 연결된 누전 차단기를 내렸다가 1분 후 다시 올려 제품을 초기화",
+              "field": ["누수 위험 먼저 확인", "전원 차단기 1분 리셋", "배수팬 물·펌프·플로트 확인"]
+            }
+          ]
+        },
+        {
+          "id": "sam-home",
+          "label": "벽걸이·스탠드 (가정용)",
+          "kind": "icons",
+          "layout": "row",
+          "display": "벽걸이·스탠드 표시부 · 아이콘 램프 4종",
+          "lampColor": "green",
+          "note": "가정용은 물결(운전)·바둑판(필터)·빗자루(청소)·시계(예약) 아이콘 조합으로 표시합니다.",
+          "source": "ssvc-4535234",
+          "slots": [
+            {"k": "wave", "label": "물결(운전)", "icon": "i-wave"},
+            {"k": "grid", "label": "바둑판(필터)", "icon": "i-grid"},
+            {"k": "broom", "label": "빗자루(청소)", "icon": "i-broom"},
+            {"k": "clock", "label": "시계(예약)", "icon": "i-clock"}
+          ],
+          "patterns": [
+            {
+              "ids": ["clock"],
+              "title": "시계(예약)만 깜박",
+              "cause": "실내 온도를 감지하는 센서 이상",
+              "official": "에어컨 전원 코드를 뽑은 뒤 약 1분 후 다시 꽂아 초기화",
+              "field": ["전원 코드 1분 차단 후 재연결", "실내온도 센서 커넥터 확인", "저항 측정 후 교체 검토"]
+            },
+            {
+              "ids": ["wave", "clock"],
+              "title": "물결(운전) + 시계(예약) 깜박",
+              "cause": "실내기 열교환기 배관 표면 온도 센서 이상",
+              "official": "에어컨 전원 코드를 뽑은 뒤 약 1분 후 다시 꽂아 초기화",
+              "field": ["전원 코드 1분 차단", "배관 센서 클립·삽입 깊이 확인", "저항 측정"]
+            },
+            {
+              "ids": ["broom", "clock"],
+              "title": "빗자루(청소) + 시계(예약) 깜박",
+              "cause": "실내기 팬모터 이상",
+              "official": "에어컨 전원 코드를 뽑은 뒤 약 1분 후 다시 꽂아 초기화",
+              "field": ["전원 코드 1분 차단", "팬 구속·이물 확인", "팬모터 커넥터 확인"]
+            },
+            {
+              "ids": ["wave", "grid", "broom", "clock"],
+              "title": "전체 램프 깜박",
+              "all": true,
+              "cause": "입력된 설정값 오류(불안정 전원·정전)",
+              "official": "리모컨 옵션 설정 확인, 실내기 모델명 확인 후 고객센터(1588-3366) 문의",
+              "field": ["전원 코드 1분 차단", "리모컨 옵션 재입력", "모델명 확인 후 고객센터 접수"]
+            },
+            {
+              "ids": ["grid", "broom", "clock"],
+              "title": "바둑판 + 빗자루 + 시계 깜박",
+              "cause": "실내기와 실외기 통신 불량",
+              "official": "에어컨 전원 코드를 뽑은 뒤 약 1분 후 다시 꽂아 초기화",
+              "field": ["전원 코드 1분 차단", "실외기 전원·통신선 확인", "실내외 단자 조임 확인"]
+            },
+            {
+              "ids": ["grid", "broom"],
+              "title": "바둑판(필터) + 빗자루(청소) 깜박",
+              "cause": "멀티형에서 냉방·난방 동시 운전",
+              "official": "에어컨 전원 코드를 뽑은 뒤 약 1분 후 다시 꽂아 초기화",
+              "field": ["실내기 운전모드를 모두 냉방 또는 모두 난방으로 통일", "전원 코드 1분 차단 후 재가동"]
+            },
+            {
+              "ids": ["wave", "broom", "clock"],
+              "title": "물결 + 빗자루 + 시계 깜박",
+              "cause": "실외기 센서 및 과부하 보호 동작",
+              "official": "실외기 주변 정리 후 전원 코드를 뽑았다가 1분 후 다시 연결",
+              "field": ["실외기 환기 확보(적재물·갤러리 창)", "전원 코드 1분 차단", "실외기 센서·팬 점검"]
+            },
+            {
+              "ids": ["wave", "grid", "clock"],
+              "title": "물결 + 바둑판 + 시계 깜박",
+              "cause": "실내기 내부 열교환기 센서 이상",
+              "official": "에어컨 전원 코드를 뽑은 뒤 약 1분 후 다시 꽂아 초기화",
+              "field": ["전원 코드 1분 차단", "열교환기 센서 커넥터·삽입 확인", "저항 측정 후 교체 검토"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lg",
+      "name": "LG 휘센",
+      "phone": "1544-7777",
+      "models": [
+        {
+          "id": "lg-4way1",
+          "label": "천장형 4WAY·2WAY · 램프 1개",
+          "kind": "tally",
+          "build": "lgDigits",
+          "display": "4WAY·2WAY 표시 램프 1개 — 색으로 자리를 구분",
+          "note": "0.5초 간격으로 깜박이고, 색이 자리를 구분합니다(초록=100의 자리, 주황=10의 자리, 초록=1의 자리). 자리마다 깜박인 횟수를 세어 넣으세요.",
+          "tiles": [
+            {"k": "hundreds", "label": "100의 자리", "sub": "초록 램프", "color": "green", "max": 9},
+            {"k": "tens", "label": "10의 자리", "sub": "주황 램프", "color": "orange", "max": 9},
+            {"k": "ones", "label": "1의 자리", "sub": "초록 램프", "color": "green", "max": 9}
+          ],
+          "source": "lg-gscs"
+        },
+        {
+          "id": "lg-1way1g",
+          "label": "천장형 1WAY · 초록 램프 1개",
+          "kind": "tally",
+          "build": "lgDigits",
+          "display": "1WAY 표시 램프 1개(초록) — 점멸 간격으로 자리를 구분",
+          "note": "초록 램프는 2초 간격=100의 자리, 0.8초=10의 자리, 0.3초=1의 자리 순서로 반복됩니다.",
+          "tiles": [
+            {"k": "hundreds", "label": "100의 자리", "sub": "2초 간격", "color": "green", "max": 9},
+            {"k": "tens", "label": "10의 자리", "sub": "0.8초 간격", "color": "green", "max": 9},
+            {"k": "ones", "label": "1의 자리", "sub": "0.3초 간격", "color": "green", "max": 9}
+          ],
+          "source": "lg-news"
+        },
+        {
+          "id": "lg-1way1r",
+          "label": "천장형 1WAY · 빨간 램프 1개",
+          "kind": "tally",
+          "build": "lgDigits",
+          "display": "1WAY 표시 램프 1개(빨강) — 점멸 간격은 같고 순서가 반대",
+          "note": "빨간 램프는 0.3초=1의 자리, 0.8초=10의 자리, 2초=100의 자리 순서로 나옵니다. 세는 값은 같으니 자리만 맞춰 넣으세요.",
+          "tiles": [
+            {"k": "hundreds", "label": "100의 자리", "sub": "2초 간격", "color": "red", "max": 9},
+            {"k": "tens", "label": "10의 자리", "sub": "0.8초 간격", "color": "red", "max": 9},
+            {"k": "ones", "label": "1의 자리", "sub": "0.3초 간격", "color": "red", "max": 9}
+          ],
+          "source": "lg-news"
+        },
+        {
+          "id": "lg-4l",
+          "label": "천장형 4WAY·2WAY·1WAY · 램프 4개",
+          "kind": "tally",
+          "build": "lgDigits",
+          "display": "램프 4개 제품 — 램프 색으로 자리를 구분",
+          "note": "1의 자리는 빨강, 10의 자리는 초록, 100의 자리는 초록 램프입니다. 0.5초 간격으로 깜박이며 1의 자리 → 10의 자리 → 100의 자리 순으로 반복됩니다.",
+          "tiles": [
+            {"k": "hundreds", "label": "100의 자리", "sub": "초록 램프", "color": "green", "max": 9},
+            {"k": "tens", "label": "10의 자리", "sub": "초록 램프", "color": "green", "max": 9},
+            {"k": "ones", "label": "1의 자리", "sub": "빨강 램프", "color": "red", "max": 9}
+          ],
+          "source": "lg-gscs"
+        },
+        {
+          "id": "lg-normal",
+          "label": "정상 표시 확인 (고장 아님)",
+          "kind": "info",
+          "display": "천장형 공통 — 꺼도 켜져 있는 램프",
+          "note": "아래 표시는 고장이 아닙니다. 이 경우에만 '에러'로 오판해 부품을 바꾸는 일이 생깁니다.",
+          "source": "lg-news",
+          "cards": [
+            {"t": "운전 정지 후 자동 건조", "b": "1WAY는 파란색 또는 녹색, 2WAY·4WAY·원형은 주황색 램프가 주기적으로 깜박입니다. 5~15분 뒤 자동 종료(2019년 1월 이후 정사각형 천장형)."},
+            {"t": "필터 청소 알림", "b": "운전 누적 2,400시간마다 켜집니다. 1WAY는 녹색 또는 주황색, 2WAY·4WAY·원형은 주황색 점등(2014년 이전 모델은 녹색). 청소 후 50시간 더 운전하면 자동 해제."},
+            {"t": "제상·예열 표시", "b": "난방 중 실외기 성에를 녹이는 동안 표시됩니다. 몇 분 뒤 자동 복귀합니다."},
+            {"t": "CH05 · CH07", "b": "CH05는 실외기 전원 차단기가 내려가 있을 때, CH07은 같은 실외기에 연결된 실내기의 냉·난방 모드가 다를 때 뜹니다. 부품 고장이 아닙니다."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carrier",
+      "name": "캐리어",
+      "phone": "1588-8866",
+      "models": [
+        {
+          "id": "car-ceil",
+          "label": "천장 카세트 · 수신부 LED",
+          "kind": "tally",
+          "build": "carrierLamps",
+          "display": "실내기 리모컨 수신부 LED — 녹색 E계열 · 주황 F계열",
+          "note": "0.5초 간격으로 점멸하고 3초 쉰 뒤 반복합니다. 녹색이 깜박이면 E계열, 주황이 깜박이면 F계열입니다. 횟수를 세어 넣으세요.",
+          "tiles": [
+            {"k": "E", "label": "녹색 LED", "sub": "E계열 · 0.5초 점멸", "color": "green", "min": 1, "max": 8},
+            {"k": "F", "label": "주황 LED", "sub": "F계열 · 0.5초 점멸", "color": "orange", "min": 1, "max": 4}
+          ],
+          "lampTable": {
+            "E1": {"cause": "실내기 ↔ 실외기 통신 에러", "field": "실내외 통신선·실외기 전원 확인, 전원 10분 차단 후 재가동"},
+            "E4": {"cause": "플로트 스위치 에러(만수)", "field": "배수팬 물·배수펌프·플로트 확인(누수 위험 우선)"},
+            "E5": {"cause": "실내 팬 RPM 에러", "field": "팬 구속·이물 확인, 팬모터 커넥터 확인"},
+            "E6": {"cause": "실외기 고장 에러", "field": "실외기 전원·기판 표시 확인, 실외기 환기"},
+            "E7": {"cause": "CN14 센서 오배선", "field": "CN14 커넥터 삽입·배선 확인"},
+            "E8": {"cause": "CN15 센서 오배선", "field": "CN15 커넥터 삽입·배선 확인"},
+            "F1": {"cause": "실온 센서 에러", "field": "실온 센서 커넥터·저항 확인"},
+            "F2": {"cause": "EVA1 입구 온도 센서 에러", "field": "열교환기 입구 센서 커넥터·삽입 확인"},
+            "F3": {"cause": "EVA1 중간 온도 센서 에러", "field": "열교환기 중간 센서 커넥터·삽입 확인"},
+            "F4": {"cause": "EVA1 출구 온도 센서 에러", "field": "열교환기 출구 센서 커넥터·삽입 확인"}
+          },
+          "source": "car-service"
+        },
+        {
+          "id": "car-home",
+          "label": "벽걸이·스탠드 · 운전·타이머 램프",
+          "kind": "tally",
+          "build": "carrierMatrix",
+          "display": "표시창 없는 벽걸이·스탠드 — 운전램프 횟수 + 타이머램프 상태",
+          "note": "운전램프 점멸 횟수로 줄을 찾고, 타이머램프 상태로 계열(E·F·P)을 가릅니다. 횟수만으로 코드를 짐작하면 틀립니다(7회는 E7이 아니라 EC). FMCC 계열 서비스 자료 기준이라 모델·연식에 따라 다를 수 있습니다.",
+          "tiles": [
+            {"k": "op", "label": "운전램프", "sub": "점멸 횟수", "color": "green", "min": 1, "max": 9}
+          ],
+          "states": [
+            {"k": "off", "label": "타이머 꺼짐"},
+            {"k": "on", "label": "타이머 켜짐"},
+            {"k": "blink", "label": "타이머 깜박"}
+          ],
+          "lampTable": {
+            "1|off": {"code": "E0", "cause": "실내 EEPROM / IPM·과전류", "field": "전원 10분 차단 후 재가동, 반복되면 기판 점검"},
+            "1|blink": {"code": "P0", "cause": "압축기 보호 계열", "field": "전원 10분 차단 후 재가동"},
+            "2|off": {"code": "E1", "cause": "실내외 통신 오류", "field": "실외기 전원·통신선 확인"},
+            "2|on": {"code": "F1", "cause": "실외 실온 센서", "field": "실외기 센서 커넥터 확인"},
+            "2|blink": {"code": "P1", "cause": "과전압·저전압 보호", "field": "입력 전압 확인, 전원 10분 차단"},
+            "3|off": {"code": "E2", "cause": "전원 주파수 감지", "field": "전원 상태·기판 확인"},
+            "3|on": {"code": "F2", "cause": "실외 열교환기 센서", "field": "실외기 센서·결빙 확인"},
+            "3|blink": {"code": "P2", "cause": "압축기 토출온도 보호", "field": "냉매·환기 확인"},
+            "4|off": {"code": "E3", "cause": "실내 팬모터", "field": "팬 구속·모터 커넥터 확인"},
+            "4|on": {"code": "F3", "cause": "압축기 토출 센서", "field": "토출 센서 커넥터 확인"},
+            "5|off": {"code": "E4", "cause": "실내 실온센서(T1) / 실외 EEPROM / 인버터 압축기", "field": "센서 커넥터 → 기판 → 압축기 순 점검"},
+            "5|on": {"code": "F4", "cause": "실외 EEPROM·압축기 계열", "field": "기판·압축기 점검, 접수 권장"},
+            "5|blink": {"code": "P4", "cause": "인버터 압축기 보호", "field": "입력 전압·방열 확인"},
+            "6|off": {"code": "E5", "cause": "실내 열교환기센서(T2)", "field": "열교환기 센서 커넥터·저항 확인"},
+            "6|on": {"code": "F5", "cause": "실외 팬 속도", "field": "실외 팬 구속·모터 확인"},
+            "7|off": {"code": "EC", "cause": "냉매 누출 감지", "field": "실외기 환기 확인 후 재가동, 반복되면 냉매 계통 점검 접수"},
+            "9|off": {"code": "E7", "cause": "디스플레이 보드 ↔ 메인 보드 통신 오류", "field": "표시부 커넥터·기판 통신 확인"}
+          },
+          "source": "car-fmcc"
+        },
+        {
+          "id": "car-display",
+          "label": "표시창 코드 (ER·LO/HI)",
+          "kind": "info",
+          "display": "표시창이 있는 스탠드·냉난방기",
+          "note": "두 글자 코드(E·F·P)는 창문형·이동식 인버터 기준입니다. 스탠드·벽걸이는 ER 뒤 숫자이거나 램프 점멸로 알려 줍니다.",
+          "source": "car-care",
+          "cards": [
+            {"t": "ER 45 · ER 46 (스탠드)", "b": "필터에 먼지가 많아 내부 순환이 안 되는 상태. 필터 청소 → 전원 차단 20~30분 뒤 재연결."},
+            {"t": "에러코드 07 (스탠드 가스식·오일식)", "b": "1차 과열 센서가 95℃ 이상 감지. 필터 세척 후 전원 차단 10~20분 뒤 재가동."},
+            {"t": "ER (숫자 없음)", "b": "일시적 에러일 수 있습니다. 전원 차단 20~30분 뒤 재연결, 반복되면 접수."},
+            {"t": "운전램프 5회 연속 점멸 (벽걸이)", "b": "냉매 점검이 필요한 상태 — 고객 조치 없음, 서비스 접수."},
+            {"t": "타이머램프 적색 점멸 (벽걸이)", "b": "일시적 오류 가능. 차단기·플러그 차단 후 10분 뒤 재가동."},
+            {"t": "LO · HI", "b": "표시할 수 있는 온도·습도 범위를 벗어난 것 — 고장이 아닙니다."},
+            {"t": "필터청소 표시", "b": "누적 사용시간 알림. 필터 청소 후 본체 버튼(CPV-Q 계열은 기능선택 5초, CP 계열은 필터청소 버튼)으로 해제."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "winia",
+      "name": "위니아",
+      "phone": "1588-9588",
+      "models": [
+        {
+          "id": "winia-info",
+          "label": "표시창 코드로 확인",
+          "kind": "info",
+          "display": "위니아 실내기·리모컨 표시창",
+          "note": "위니아는 실내기·리모컨 표시창의 숫자·영문 코드로 알려 줍니다. 아이콘·램프 점멸 조합표는 제조사 공식 자료에서 확인되지 않아 추측으로 넣지 않았습니다.",
+          "source": "",
+          "cards": [
+            {"t": "표시창 코드 확인", "b": "표시창에 뜬 코드를 그대로 [검색] 탭에 넣으면 원인·점검 순서가 나옵니다."},
+            {"t": "코드가 없고 램프만 깜박이면", "b": "실내기·실외기 전원을 5분 차단 후 재투입하고, 그래도 반복되면 모델명과 함께 고객센터(1588-9588)로 문의하세요."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paseco",
+      "name": "파세코",
+      "phone": "031-492-8341",
+      "models": [
+        {
+          "id": "paseco-info",
+          "label": "표시창 코드로 확인",
+          "kind": "info",
+          "display": "창문형·이동식 표시창",
+          "note": "파세코 창문형은 표시창의 오류 코드(F1 등)로 알려 줍니다. 아이콘·램프 조합 표기는 공식 자료에서 확인되지 않았습니다.",
+          "source": "",
+          "cards": [
+            {"t": "표시창 코드 확인", "b": "표시창 코드를 [검색] 탭에서 확인하세요. 모델별로 뜻이 다르니 모델명을 함께 봅니다."},
+            {"t": "배수·필터 먼저", "b": "만수·배수 표시는 물을 비우고, 필터 막힘은 세척 후 재가동하세요."}
+          ]
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script>
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
+const PANELS = JSON.parse(document.getElementById('panels').textContent);
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const norm = s => String(s || '').toUpperCase().replace(/\s+/g, '');
@@ -14801,13 +15613,13 @@ function bindAiResult(){
   const fw = $('[data-ai-4way]', $('#aiResult'));
   if (fw) fw.addEventListener('click', () => {
     const n = (ai.result && ai.result.leds || []).length;
-    const tool = $('#toolSam');
+    const tool = $('#toolPanel');
     if (tool){
       tool.classList.add('open');
-      sam.form = n >= 5 ? '4WAY5' : '4WAY4'; sam.icons = []; sam.disp = null;
-      samRender();
+      PNL.br = 'samsung'; PNL.md = n >= 5 ? 'sam-4way5' : 'sam-4way4';
+      pnlClear(pnlModelObj()); pnlRenderBrands(); pnlRender();
       tool.scrollIntoView({ behavior:'smooth', block:'start' });
-      toast(n >= 5 ? '5개 램프 기준 조합기로 열었습니다' : '4개 램프 기준 조합기로 열었습니다');
+      toast(n >= 5 ? '5개 램프 표시판으로 열었습니다' : '4개 램프 표시판으로 열었습니다 — 깜빡이는 아이콘을 누르세요');
     }
   });
   $$('[data-adj]', $('#aiResult')).forEach(b => b.addEventListener('click', () => {
@@ -15417,6 +16229,241 @@ function initSam(){
   samRender();
 }
 
+/* ---- v16: 표시부 아이콘·램프 눌러서 찾기 ---- */
+const PNL = {br:'samsung', md:'sam-4way4', sel:new Set(), colors:new Set(), mode:null, interval:'2s', counts:{}, state:'off'};
+
+function pnlBrandObj(){ return PANELS.brands.find(b => b.id === PNL.br) || PANELS.brands[0]; }
+function pnlModelObj(){ const b = pnlBrandObj(); return b.models.find(m => m.id === PNL.md) || b.models[0]; }
+function pnlClear(model){
+  PNL.sel = new Set(); PNL.colors = new Set(); PNL.counts = {};
+  PNL.mode = null; PNL.interval = '2s';
+  PNL.state = (model && model.states) ? model.states[0].k : 'off';
+}
+function pnlSourceHTML(model){
+  const s = PANELS.sources[model.source];
+  const ph = pnlBrandObj().phone || '';
+  let out = '';
+  if (s) out += s.url
+    ? `출처: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`
+    : `출처: ${esc(s.label)}`;
+  if (ph) out += (out ? ' · ' : '') + `고객센터 ${esc(ph)}`;
+  if (s && s.checked) out += ` · ${esc(s.checked)} 확인`;
+  return out;
+}
+function pnlRenderBrands(){
+  $('#pnlBrands').innerHTML = PANELS.brands.map(b =>
+    `<button data-pbrand="${b.id}" class="${b.id===PNL.br?'on':''}">${esc(b.name)}</button>`).join('');
+}
+function pnlRenderModels(){
+  const b = pnlBrandObj();
+  $('#pnlModels').innerHTML = b.models.map(m =>
+    `<button data-pmodel="${m.id}" class="${m.id===PNL.md?'on':''}">${esc(m.label)}</button>`).join('');
+}
+
+/* 표시판 그리기 */
+function pnlStageHTML(model){
+  if (model.kind === 'icons'){
+    const n = model.slots.length, arc = model.layout === 'arc';
+    const lc = model.lampColor || 'green';
+    const items = model.slots.map((s, i) => {
+      const off = arc ? Math.round(Math.pow(Math.abs((n-1)/2 - i), 2) * 5) : 0;
+      const pos = arc ? `left:${((i+0.5)/n*100).toFixed(2)}%;top:${off}px` : `transform:translateY(${off}px)`;
+      return `<button class="picon c-${lc}${PNL.sel.has(s.k)?' on':''}" data-pk="${s.k}" style="${pos}">
+        <svg><use href="#${s.icon}"/></svg><span class="plabel">${esc(s.label)}</span><i class="plamp"></i></button>`;
+    }).join('');
+    return `<div class="pdisp">
+      <div class="pdisp-head"><span>${esc(model.display)}</span><b>램프 ${n}개</b></div>
+      <div class="picons${arc?' arc':''}">${items}</div>
+      <p class="pnote">${esc(model.note)}</p>
+    </div>`;
+  }
+  if (model.kind === 'colors'){
+    const first = [...PNL.colors][0];
+    const hex = first ? (model.colors.find(c => c.k === first) || {}).hex : null;
+    const lamp = first
+      ? `<i class="${first}${PNL.mode==='steady'?' on steady':' on'}"></i>`
+      : `<i></i>`;
+    const chips = model.colors.map(c =>
+      `<button data-pc="${c.k}" class="${PNL.colors.has(c.k)?'on':''}"><i style="background:${c.hex}"></i>${esc(c.label)}</button>`).join('');
+    const modes = model.modes.map(m =>
+      `<button data-pmode="${m.k}" class="${PNL.mode===m.k?'on':''}">${esc(m.label)}</button>`).join('');
+    const iv = PNL.mode === 'blink' ? `<div class="pseg">${model.intervals.map(v =>
+      `<button data-piv="${v.k}" class="${PNL.interval===v.k?'on':''}">${esc(v.label)}</button>`).join('')}</div>` : '';
+    return `<div class="pdisp">
+      <div class="pdisp-head"><span>${esc(model.display)}</span><b>색 1개</b></div>
+      <div class="pglass">${lamp}</div>
+      <div class="plamp-row">${chips}</div>
+      <div class="pseg">${modes}</div>
+      ${iv}
+      <p class="pnote">${esc(model.note)}</p>
+    </div>`;
+  }
+  if (model.kind === 'tally'){
+    const tiles = model.tiles.map(t => {
+      const v = PNL.counts[t.k] || 0;
+      const col = t.color === 'red' ? 'red' : t.color === 'orange' ? 'orange' : 'green';
+      return `<button class="ptile" data-pt="${t.k}">
+        <span class="pt-d" data-pdec="${t.k}">−</span>
+        <span class="pt-l">${esc(t.label)}</span>
+        <span class="pt-s">${esc(t.sub || '')}</span>
+        <span class="pt-n ${col}">${v}</span></button>`;
+    }).join('');
+    const states = model.states ? `<div class="pstate">${model.states.map(s =>
+      `<button data-pst="${s.k}" class="${PNL.state===s.k?'on':''}">${esc(s.label)}</button>`).join('')}</div>` : '';
+    return `<div class="pdisp">
+      <div class="pdisp-head"><span>${esc(model.display)}</span><b>눌러서 세기</b></div>
+      <div class="ptally${model.tiles.length === 1 ? ' one' : ''}">${tiles}</div>
+      ${states}
+      <p class="pnote">${esc(model.note)}</p>
+    </div>`;
+  }
+  return `<div class="pdisp"><div class="pdisp-head"><span>${esc(model.display)}</span></div>
+    <p class="pnote">${esc(model.note)}</p></div>`;
+}
+
+/* 결과 카드 */
+function pnlCardHTML(badge, code, it, actions){
+  const steps = (it.field || []).map(s => `<li>${esc(s)}</li>`).join('');
+  const tel = (pnlBrandObj().phone || '').replace(/[^0-9]/g, '');  const off = it.official ? `<div class="pres-k">공식 안내</div><div class="pres-official">${esc(it.official)}</div>` : '';
+  const chk = it.check ? `<div class="pres-k">점검 포인트</div><div class="pres-official">${esc(it.check)}</div>` : '';
+  return `<div class="pres">
+    <div class="pres-top"><span class="pres-badge">${badge}</span><div class="pcause">${esc(it.cause || it.title)}</div></div>
+    ${code ? `<div class="pres-code">${esc(code)}</div>` : ''}
+    ${it.title && it.cause ? `<div class="pres-body" style="padding-top:2px"><div class="pres-official" style="color:#5A7570">${esc(it.title)}</div></div>` : ''}
+    <div class="pres-body">
+      ${off}${chk}
+      ${steps ? `<div class="pres-k">현장 1차 조치</div><ol class="pres-steps">${steps}</ol>` : ''}
+      <div class="pres-actions">
+        ${actions || ''}
+        ${tel ? `<a href="tel:${tel}"><svg><use href="#i-tel"/></svg>${esc(pnlBrandObj().phone)}</a>` : ''}
+        <button class="again" data-pnl-reset="1">다시</button>
+      </div>
+    </div>
+  </div>`;
+}
+function pnlNoneHTML(msg){
+  return `<div class="pnone">${msg}</div>`;
+}
+
+function pnlResultHTML(){
+  const model = pnlModelObj(), b = pnlBrandObj();
+  const badge = esc(b.name + ' · ' + model.label);
+  if (model.kind === 'info') return '';
+  if (model.kind === 'icons'){
+    if (!PNL.sel.size) return pnlNoneHTML('<b>위 표시판에서 지금 깜빡이는 아이콘을 눌러 주세요.</b> 같이 깜빡이거나 번갈아 깜빡이면 여러 개를 누르세요. 고장이 아닌 조합(필터·예약·제상)도 여기서 바로 확인됩니다.');
+    const key = [...PNL.sel].sort().join('|');
+    const hit = (model.patterns || []).find(p => p.all
+      ? model.slots.every(s => PNL.sel.has(s.k))
+      : (p.ids.length === PNL.sel.size && p.ids.slice().sort().join('|') === key));
+    if (!hit) return pnlNoneHTML('<b>이 조합은 공식 표에 없습니다.</b> 누른 아이콘을 다시 확인하거나 램프 개수(4개/5개)가 맞는지 보세요. 표에 없으면 모델명과 함께 고객센터로 문의하세요.');
+    return pnlCardHTML(badge, null, hit);
+  }
+  if (model.kind === 'colors'){
+    if (!PNL.colors.size || !PNL.mode) return pnlNoneHTML('<b>불 색과 상태를 먼저 고르세요.</b> 360 원형은 램프가 하나이고 색으로 구분합니다. 깜박이면 간격(2초/10초)까지 고르면 원인이 확정됩니다.');
+    const key = [...PNL.colors].sort().join('|');
+    const hit = (model.patterns || []).find(p => p.mode === PNL.mode
+      && p.colors.slice().sort().join('|') === key
+      && (!p.interval || PNL.mode !== 'blink' || p.interval === PNL.interval));
+    if (!hit) return pnlNoneHTML('<b>이 색·상태 조합은 공식 표에 없습니다.</b> 색을 하나만 골랐는지, 번갈아 깜박이면 색을 2~4개 골랐는지 확인하세요.표에 없으면 모델명과 함께 고객센터로 문의하세요.');
+    return pnlCardHTML(badge, null, hit);
+  }
+  if (model.kind === 'tally'){
+    if (model.build === 'lgDigits'){
+      const h = PNL.counts.hundreds || 0, t = PNL.counts.tens || 0, o = PNL.counts.ones || 0;
+      if (!h && !t && !o) return pnlNoneHTML('<b>자리별로 깜박인 횟수를 세어 넣으세요.</b> 자리마다 램프 색(간격)이 다르니, 같은 색이 몇 번 깜박였는지 보고 그 자리에 넣으면 됩니다.');
+      const code = 'CH' + (h ? String(h) + String(t) + String(o) : String(t) + String(o));
+      const ent = DATA.entries.find(e => (e.codes || []).indexOf(code) >= 0);
+      if (!ent) return `<div class="pres"><div class="pres-top"><span class="pres-badge">${badge}</span><div class="pcause">읽은 코드 ${esc(code)}</div></div>
+        <div class="pres-code">${esc(code)}</div><div class="pres-body"><div class="pres-official">이 코드는 앱 표에 없습니다. 자리·횟수를 다시 확인하고, 모델명과 함께 고객센터로 문의하세요.</div>
+        <div class="pres-actions"><a href="tel:15447777"><svg><use href="#i-tel"/></svg>${esc(b.phone)}</a><button class="again" data-pnl-reset="1">다시</button></div></div></div>`;
+      return `<div class="pres">
+        <div class="pres-top"><span class="pres-badge">${badge}</span><div class="pcause">${esc(ent.cause)}</div></div>
+        <div class="pres-code">${esc(code)}</div>
+        <div class="pres-body">
+          <div class="pres-k">점검 포인트</div><div class="pres-official">${esc(ent.check)}</div>
+          ${ent.reset ? `<div class="pres-k">리셋</div><div class="pres-official">${esc(ent.reset)}</div>` : ''}
+          <div class="pres-actions">
+            <button class="go" data-pnl-open="${esc(ent.id)}">상세 점검 보기</button>
+            <a href="tel:15447777"><svg><use href="#i-tel"/></svg>${esc(b.phone)}</a>
+            <button class="again" data-pnl-reset="1">다시</button>
+          </div>
+        </div></div>`;
+    }
+    if (model.build === 'carrierLamps'){
+      const hits = model.tiles.filter(t => (PNL.counts[t.k] || 0) > 0)
+        .map(t => ({ code: t.k + PNL.counts[t.k], it: (model.lampTable || {})[t.k + PNL.counts[t.k]] }));
+      if (!hits.length) return pnlNoneHTML('<b>LED 색과 점멸 횟수를 눌러 넣으세요.</b> 0.5초 간격으로 점멸하고 3초 쉬었다가 반복합니다. 녹색은 E계열, 주황은 F계열입니다.');
+      return hits.map(h => h.it
+        ? pnlCardHTML(badge, h.code, { cause: h.it.cause, field: [h.it.field] })
+        : pnlNoneHTML(`<b>${esc(h.code)} 는 표에 없습니다.</b> 횟수를 다시 세어 보세요(녹색 1~8회, 주황 1~4회).`)).join('');
+    }
+    if (model.build === 'carrierMatrix'){
+      const n = PNL.counts.op || 0;
+      if (!n) return pnlNoneHTML('<b>운전램프가 몇 번 깜박였는지 세어 넣고, 타이머램프 상태를 고르세요.</b> 횟수만으로 코드를 짐작하면 틀립니다(7회는 E7이 아니라 EC).');
+      const key = n + '|' + PNL.state;
+      const it = (model.lampTable || {})[key];
+      if (!it) return pnlNoneHTML(`<b>운전램프 ${n}회 · ${esc((model.states.find(s => s.k === PNL.state) || {}).label || '')} 조합은 표에 없습니다.</b> 8회는 대응 코드가 없으니 다시 세어 보세요. 모델·연식에 따라 표가 다를 수 있습니다.`);
+      return pnlCardHTML(badge, it.code, { cause: it.cause, field: [it.field] });
+    }
+  }
+  return '';
+}
+function pnlRenderInfoCards(model){
+  return (model.cards || []).map(c => `<div class="pcard"><b>${esc(c.t)}</b><p>${esc(c.b)}</p></div>`).join('');
+}
+function pnlRender(){
+  const model = pnlModelObj();
+  $('#pnlModels').innerHTML = '';
+  pnlRenderModels();
+  const cards = model.kind === 'info' ? pnlRenderInfoCards(model) : '';
+  $('#pnlStage').innerHTML = pnlStageHTML(model) + cards;
+  $('#pnlResult').innerHTML = pnlResultHTML();
+  $('#pnlSrc').innerHTML = pnlSourceHTML(model)
+    + (model.kind === 'info' ? '' : ' · 표시부 모양은 제품 연식에 따라 다를 수 있습니다. 같은 아이콘·램프라도 모델명으로 최종 확인하세요.');
+}
+function initPanel(){
+  $('#pnlBrands').addEventListener('click', e => {
+    const b = e.target.closest('[data-pbrand]'); if (!b) return;
+    PNL.br = b.dataset.pbrand;
+    const first = pnlBrandObj().models[0];
+    PNL.md = first.id; pnlClear(first);
+    pnlRenderBrands(); pnlRender();
+  });
+  $('#pnlModels').addEventListener('click', e => {
+    const m = e.target.closest('[data-pmodel]'); if (!m) return;
+    PNL.md = m.dataset.pmodel; pnlClear(pnlModelObj()); pnlRender();
+  });
+  $('#pnlStage').addEventListener('click', e => {
+    const model = pnlModelObj();
+    const pk = e.target.closest('[data-pk]');
+    if (pk){ const k = pk.dataset.pk; PNL.sel.has(k) ? PNL.sel.delete(k) : PNL.sel.add(k); pnlRender(); return; }
+    const pc = e.target.closest('[data-pc]');
+    if (pc){ const k = pc.dataset.pc; PNL.colors.has(k) ? PNL.colors.delete(k) : PNL.colors.add(k); pnlRender(); return; }
+    const pm = e.target.closest('[data-pmode]');
+    if (pm){ PNL.mode = pm.dataset.pmode; pnlRender(); return; }
+    const pi = e.target.closest('[data-piv]');
+    if (pi){ PNL.interval = pi.dataset.piv; pnlRender(); return; }
+    const pst = e.target.closest('[data-pst]');
+    if (pst){ PNL.state = pst.dataset.pst; pnlRender(); return; }
+    const dec = e.target.closest('[data-pdec]');
+    if (dec){ const k = dec.dataset.pdec, t = (model.tiles || []).find(x => x.k === k) || {};
+      PNL.counts[k] = Math.max(t.min || 0, (PNL.counts[k] || 0) - 1); pnlRender(); return; }
+    const pt = e.target.closest('[data-pt]');
+    if (pt){ const k = pt.dataset.pt, t = (model.tiles || []).find(x => x.k === k) || {};
+      const max = t.max || 9, min = t.min || 0;
+      PNL.counts[k] = (PNL.counts[k] || 0) >= max ? min : (PNL.counts[k] || 0) + 1; pnlRender(); return; }
+  });
+  $('#pnlResult').addEventListener('click', e => {
+    const r = e.target.closest('[data-pnl-reset]');
+    if (r){ pnlClear(pnlModelObj()); pnlRender(); return; }
+    const op = e.target.closest('[data-pnl-open]');
+    if (op){ const t = DATA.entries.find(x => x.id === op.dataset.pnlOpen); if (t) openSheet(t); }
+  });
+  pnlClear(pnlModelObj());
+  pnlRenderBrands();
+  pnlRender();
+}
+
 /* ---- 캐리어 · 위니아 안내 / 촬영 6단계 ---- */
 function initEtc(){
   const rows = DATA.led.carrierLamp;
@@ -15982,6 +17029,7 @@ renderList();
 initAi();
 initLg();
 initSam();
+initPanel();
 initEtc();
 initDx();
 initPromo();
