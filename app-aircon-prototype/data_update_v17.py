@@ -422,6 +422,21 @@ WINIA = [
 ]
 
 
+def fix_panel_refs(ids):
+    """LED 표시판 데이터가 가리키는 코드 카드 id 가 분리(C/E) 뒤에도 열리도록 고친다."""
+    path = os.path.join(HERE, 'led_panels.json')
+    s = open(path, encoding='utf-8').read()
+    for old in sorted(set(re.findall(r'"open":\s*"([^"]+)"', s))):
+        if old in ids:
+            continue
+        for cand in (old + '-e', old + '-c'):
+            if cand in ids:
+                s = s.replace('"open": "%s"' % old, '"open": "%s"' % cand)
+                print('panel ref %s → %s' % (old, cand))
+                break
+    open(path, 'w', encoding='utf-8').write(s)
+
+
 def build():
     data = json.load(open(PATH, encoding='utf-8'))
     old_count = len(data['entries'])
@@ -472,6 +487,7 @@ def build():
 
     all_e = entries + new
     data['entries'] = all_e
+    fix_panel_refs({e['id'] for e in all_e})
 
     # meta 갱신
     stats = {b['id']: 0 for b in data['brands']}

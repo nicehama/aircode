@@ -1762,11 +1762,15 @@ function filtered(){
   if (state.view !== 'all') return out.map(x => x[1]);
   const border = Object.fromEntries(DATA.brands.map((b, i) => [b.id, i]));
   const isCode = e => e.kind === 'code' ? 0 : 1;
+  /* 숫자 통합 검색에서는 실제 표시창에 가장 많이 뜨는 E 표기를 C 표기보다 먼저 보여 준다 */
+  const cRank = e => (seriesOf(e).indexOf('C') >= 0 ? 1 : 0);
+  const numMode2 = isNumQuery(state.q);
   // 정확/접두 일치가 있으면 약한 일치(절 제목 등)는 접어 둔다
   const top = out.length ? Math.max.apply(null, out.map(x => x[0])) : 0;
   const kept = top >= 70 ? out.filter(x => x[0] >= 40) : out.slice();
   kept.sort((a, b) =>
     b[0] - a[0] ||
+    (numMode2 ? cRank(a[1]) - cRank(b[1]) : 0) ||
     (border[a[1].brand] ?? 9) - (border[b[1].brand] ?? 9) ||
     isCode(a[1]) - isCode(b[1]) ||
     (a[1].codes[0] || a[1].display).localeCompare(b[1].codes[0] || b[1].display, 'ko', {numeric: true}));
