@@ -84,6 +84,8 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;p
 .chip.on .dot{background:#fff !important}
 .chip.sub{font-weight:500;color:var(--muted);background:#fff}
 .chip.sub.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.filters.dim{opacity:.42}
+.filters.dim .chip-row{pointer-events:none}
 .list-head{display:flex;align-items:baseline;justify-content:space-between;padding:6px 18px 8px}
 .list-head b{font-size:13px;font-weight:700}
 .list-head span{font-size:11.5px;color:var(--muted)}
@@ -120,6 +122,16 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;p
 .cat.전원{background:#FDECEC;color:#B91C1C}
 .cat.상태{background:#F1F3F4;color:#5C7079}
 .cat.기타{background:#F1F3F4;color:#5C7079}
+/* 코드 시리즈 배지 — 브랜드별 접두어(E·C·CH·ER·P)를 카드에서 바로 구분 */
+.ser{font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;background:#EDF1F3;color:#46606B;white-space:nowrap;letter-spacing:.2px}
+.ser.s-E{background:#E8EEFB;color:#1B3F9E}
+.ser.s-C{background:#FFF1E6;color:#A9500A}
+.ser.s-CH{background:#FDE9EF;color:#A50034}
+.ser.s-ER{background:#E7F3FB;color:#0B62A4}
+.ser.s-P{background:#F1ECFB;color:#5B21B6}
+.ser.s-LED{background:#FEF6E7;color:#92650B}
+.pill.ser{background:#EDF1F3}
+.devline{font-size:11px;color:#5A727C;font-weight:600}
 .chev{align-self:center;color:#C3D0D6;flex:none}
 .chev svg{width:16px;height:16px}
 .more-btn{margin:4px 14px 18px;width:calc(100% - 28px);background:#fff;border:1px solid var(--line);
@@ -880,6 +892,7 @@ body.authed .gate{display:none !important}
       <div class="top-titles">
         <div class="top-title">에러코드<span class="top-ext">.zip</span></div>
         <div class="top-sub" id="topSub">삼성 · LG · 캐리어 · 위니아 · 파세코 · FCU</div>
+        <!-- 숫자만 검색하면 브랜드·시리즈 상관없이 통합 검색 -->
       </div>
       <button class="qr-btn" id="qrBtn" aria-label="교육생 배포용 QR·링크"><svg><use href="#i-qr"/></svg></button>
       <div class="top-badge" id="topBadge">378건</div>
@@ -887,7 +900,7 @@ body.authed .gate{display:none !important}
     <div id="topSearch">
       <div class="searchbox" id="searchbox">
         <svg><use href="#i-search"/></svg>
-        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="코드·증상 검색 (C101, CH21, 통신, 배수)">
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="코드·증상 검색 (604 · E604 · CH21 · 통신)">
         <button class="clear-btn" id="clearQ" aria-label="지우기">✕</button>
       </div>
     </div>
@@ -898,6 +911,7 @@ body.authed .gate{display:none !important}
     <section class="tab active" id="tab-search">
       <div class="filters">
         <div class="chip-row" id="brandChips"></div>
+        <div class="chip-row" id="seriesChips"></div>
         <div class="chip-row" id="deviceChips"></div>
         <div class="chip-row" id="viewChips"></div>
       </div>
@@ -912,7 +926,7 @@ body.authed .gate{display:none !important}
       <button class="more-btn" id="moreBtn" style="display:none">더 보기</button>
       <div class="info-strip">
         <svg><use href="#i-info"/></svg>
-        <span>제조사 공식 고객지원·사용설명서에서 확인한 표시만 수록했습니다. 표에 없는 코드는 추측하지 말고 모델명과 함께 제조사에 확인하세요.</span>
+        <span>제조사 공식 고객지원·사용설명서에서 확인한 표시를 우선 수록하고, 공식 표가 없는 계열은 서비스 자료를 교차해 적었습니다. 표에 없는 코드는 추측하지 말고 모델명과 함께 제조사에 확인하세요.</span>
       </div>
     </section>
 
@@ -1602,7 +1616,7 @@ $$('#tabbar button').forEach(btn => btn.addEventListener('click', () => {
 }));
 
 /* ------------------------------------------------ 검색 */
-const state = {q:'', brand:'all', device:'전체', limit:40, view:'all'};
+const state = {q:'', brand:'all', series:'all', device:'전체', limit:40, view:'all'};
 /* 즐겨찾기 · 최근 본 (localStorage) */
 const FAV_KEY = 'aircode_fav_v1', RECENT_KEY = 'aircode_recent_v1';
 function loadIds(k){ try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
@@ -1621,9 +1635,28 @@ function pushRecent(id){
   saveIds(RECENT_KEY, recentIds);
 }
 function entryById(id){ return DATA.entries.find(e => e.id === id) || null; }
-const quickCodes = ['C101','E101','CH05','CH21','E1','F1','P1','X1'];
+const quickCodes = ['604','E604','C604','CH21','E101','CH05','E1','F1'];
 const BRAND_FILTERS = [{id:'all', name:'전체'}].concat(DATA.brands.map(b => ({id:b.id, name:b.short, color:b.color})));
-const DEVICES = ['전체','시스템','스탠드','벽걸이','창문형','카세트','FCU'];
+const DEVICES = ['전체','시스템','4WAY','1WAY','덕트','벽걸이','스탠드','창문형','이동식','멀티','카세트','실외기','EHS','FCU'];
+/* 코드 시리즈 — 브랜드마다 쓰는 접두어가 달라 현장에서 헷갈리는 부분을 한 줄로 구분한다 */
+const SERIES = [
+  {id:'all', name:'시리즈 전체'},
+  {id:'E', name:'E 코드', hint:'삼성 E · 시스템 표시'},
+  {id:'C', name:'C 코드', hint:'삼성 C · 표시부 표기'},
+  {id:'CH', name:'CH 코드', hint:'LG 시스템'},
+  {id:'F', name:'F 코드', hint:'삼성·캐리어 실외·인버터'},
+  {id:'P', name:'P 코드', hint:'삼성·캐리어 보호'},
+  {id:'ER', name:'ER 코드', hint:'캐리어 시스템'},
+  {id:'기타', name:'그 외', hint:'한 글자·표시등'}
+];
+const SERIES_LABEL = Object.fromEntries(SERIES.map(s => [s.id, s.name]));
+function seriesOf(e){
+  const s = (e.series && e.series.length) ? e.series : [];
+  return s.length ? s : ['기타'];
+}
+function seriesText(e){
+  return seriesOf(e).map(s => SERIES_LABEL[s] || s).join(' · ');
+}
 
 $('#topBadge').textContent = DATA.meta.count + '건';
 
@@ -1646,6 +1679,14 @@ function buildChips(){
     $$('#deviceChips .chip').forEach(c => c.classList.toggle('on', c === el));
     renderList();
   });
+  const sc = $('#seriesChips');
+  sc.innerHTML = SERIES.map(s => `<button class="chip sub ${s.id==='all'?'on':''}" data-ser="${s.id}" title="${s.hint||''}">${s.name}</button>`).join('');
+  sc.addEventListener('click', e => {
+    const el = e.target.closest('[data-ser]'); if (!el) return;
+    state.series = el.dataset.ser; state.limit = 40;
+    $$('#seriesChips .chip').forEach(c => c.classList.toggle('on', c === el));
+    renderList();
+  });
   const VIEWS = [{id:'all', name:'전체 코드'}, {id:'fav', name:'★ 즐겨찾기'}, {id:'recent', name:'최근 본'}];
   const vc = $('#viewChips');
   vc.innerHTML = VIEWS.map(v => `<button class="chip sub ${v.id==='all'?'on':''}" data-view="${v.id}">${v.name}</button>`).join('');
@@ -1663,20 +1704,32 @@ function buildChips(){
   });
 }
 
+function isNumQuery(q){ return /^\d{1,3}$/.test(norm(q)); }
+
 function scoreEntry(e, q){
   if (!q) return 1;
   const qn = norm(q);
-  const qnum = /^\d{1,3}$/.test(qn) ? String(parseInt(qn, 10)) : null;
+  const numeric = isNumQuery(q);
+  const qnum = numeric ? String(parseInt(qn, 10)) : null;
   let best = 0;
   for (const c of e.codes){
     const cn = norm(c);
-    if (cn === qn) best = Math.max(best, 100);
-    else if (cn.startsWith(qn)) best = Math.max(best, 86);
-    else if (cn.indexOf(qn) >= 0) best = Math.max(best, 72);
+    if (cn === qn) { best = Math.max(best, 100); continue; }
+    if (numeric){
+      const m = cn.match(/(\d+)$/);
+      const digits = m ? String(parseInt(m[1], 10)) : '';
+      /* 숫자만 넣으면 브랜드·접두어가 달라도 같은 번호를 먼저 보여 준다 (604 → E604·C604) */
+      if (digits === qnum) best = Math.max(best, 96);
+      else if (m && m[1].endsWith(qn)) best = Math.max(best, 70);
+      else if (cn.indexOf(qn) >= 0) best = Math.max(best, 48);
+    } else {
+      if (cn.startsWith(qn)) best = Math.max(best, 86);
+      else if (cn.indexOf(qn) >= 0) best = Math.max(best, 72);
+    }
   }
   if (qnum){
     for (const n of e.nums){
-      if (String(parseInt(n, 10)) === qnum) best = Math.max(best, 92);
+      if (String(parseInt(n, 10)) === qnum) best = Math.max(best, 94);
     }
   }
   const disp = norm(e.display);
@@ -1693,12 +1746,16 @@ function scoreEntry(e, q){
 
 function filtered(){
   const out = [];
+  const numeric = isNumQuery(state.q);   /* 숫자만 검색 = 브랜드·시리즈·종류 통합 */
   let pool = DATA.entries;
   if (state.view === 'fav') pool = favIds.map(entryById).filter(Boolean);
   else if (state.view === 'recent') pool = recentIds.map(entryById).filter(Boolean);
   for (const e of pool){
-    if (state.brand !== 'all' && e.chips.indexOf(state.brand) < 0) continue;
-    if (state.device !== '전체' && e.device.indexOf(state.device) < 0) continue;
+    if (!numeric){
+      if (state.brand !== 'all' && e.chips.indexOf(state.brand) < 0) continue;
+      if (state.series !== 'all' && seriesOf(e).indexOf(state.series) < 0) continue;
+      if (state.device !== '전체' && e.device.indexOf(state.device) < 0) continue;
+    }
     const s = scoreEntry(e, state.q);
     if (s > 0) out.push([s, e]);
   }
@@ -1716,17 +1773,49 @@ function filtered(){
   return kept.map(x => x[1]);
 }
 
+/* 검색어에 가장 맞는 코드를 골라 카드·시트에 그대로 보여 준다 (E101로 찾으면 E101, 604로 찾으면 604가 붙은 코드) */
+function matchCode(e, q){
+  const codes = e.codes || [];
+  if (!q || !codes.length) return codes[0] || e.display;
+  const qn = norm(q);
+  const numeric = isNumQuery(q);
+  const qnum = numeric ? String(parseInt(qn, 10)) : null;
+  let best = codes[0], bs = -1;
+  for (const c of codes){
+    const cn = norm(c);
+    let s = 0;
+    if (cn === qn) s = 100;
+    else if (numeric){
+      const m = cn.match(/(\d+)$/);
+      const digits = m ? String(parseInt(m[1], 10)) : '';
+      if (digits === qnum) s = 95;
+      else if (m && m[1].endsWith(qn)) s = 70;
+      else if (cn.indexOf(qn) >= 0) s = 48;
+    } else {
+      if (cn.startsWith(qn)) s = 86;
+      else if (cn.indexOf(qn) >= 0) s = 72;
+    }
+    if (s > bs){ bs = s; best = c; }
+  }
+  return best;
+}
 function codeBadge(e){
   if (e.kind === 'led') return `<div class="card-code lamp">램프</div>`;
-  const c = e.codes[0] || e.display;
+  const c = matchCode(e, state.q);
   return `<div class="card-code">${esc(c.length > 9 ? c.slice(0, 9) + '…' : c)}</div>`;
 }
 
 function renderList(){
   const list = filtered();
   const show = list.slice(0, state.limit);
+  /* 숫자만 검색하면 필터를 잠시 비커 둔다 — 결과는 전체 브랜드·시리즈 통합 */
+  const numMode = isNumQuery(state.q);
+  const filtersEl = $('#tab-search .filters');
+  if (filtersEl) filtersEl.classList.toggle('dim', numMode);
   const viewName = state.view === 'fav' ? '★ 즐겨찾기' : state.view === 'recent' ? '최근 본 코드' : '';
-  $('#listTitle').textContent = state.q ? `‘${state.q}’ 검색` : (viewName || (state.brand === 'all' ? '전체 코드' : brandMap[state.brand].name));
+  $('#listTitle').textContent = state.q
+    ? (isNumQuery(state.q) ? `‘${state.q}’ 통합 검색 · 전체 브랜드` : `‘${state.q}’ 검색`)
+    : (viewName || (state.brand === 'all' ? '전체 코드' : brandMap[state.brand].name));
   $('#listCount').textContent = list.length ? `${list.length}건 중 ${show.length}건` : '0건';
   const cards = $('#cards');
   if (!list.length){
@@ -1734,7 +1823,7 @@ function renderList(){
       ? `<div class="empty"><b>즐겨찾기가 비어 있습니다</b>카드 오른쪽 ★를 누르면 여기에 모입니다.<div><a class="mini-btn" data-viewall="1">전체 코드 보기 →</a></div></div>`
       : state.view === 'recent'
       ? `<div class="empty"><b>최근 본 코드가 없습니다</b>코드 카드를 열면 자동으로 쌓입니다.<div><a class="mini-btn" data-viewall="1">전체 코드 보기 →</a></div></div>`
-      : `<div class="empty"><b>찾는 코드가 없습니다</b>코드는 C101·CH21·E1처럼, 증상은 ‘통신·배수·센서’처럼 입력해 보세요.<br>표에 없는 코드는 제조사 고객센터에서 확인합니다.<div><a class="mini-btn" data-goled="1">LED로 찾기 →</a></div></div>`;
+      : `<div class="empty"><b>찾는 코드가 없습니다</b>숫자만 넣으면 브랜드·시리즈 상관없이 통합 검색합니다(604). 접두어까지 넣으면 정확하게 찾습니다(E604·CH21).<br>표에 없는 코드는 제조사 고객센터에서 확인합니다.<div><a class="mini-btn" data-goled="1">LED로 찾기 →</a></div></div>`;
     const va = $('[data-viewall]', cards);
     if (va) va.addEventListener('click', () => { state.view = 'all'; $$('#viewChips .chip').forEach(c => c.classList.toggle('on', c.dataset.view === 'all')); renderList(); });
     const g = $('[data-goled]', cards);
@@ -1744,12 +1833,14 @@ function renderList(){
   }
   cards.innerHTML = show.map(e => {
     const b = brandMap[e.brand] || {color:'#666'};
+    const ser = seriesOf(e)[0];
     return `<div class="card" data-id="${e.id}" role="button" tabindex="0">
       ${codeBadge(e)}
       <div class="card-main">
         <div class="card-top"><span class="bdot" style="background:${b.color}"></span>${esc(e.brandName)}
+          <span class="ser s-${esc(ser)}">${esc(seriesText(e))}</span>
           <span class="cat ${catClass(e.category)}">${esc(e.category)}</span>
-          <span>${esc(e.device.slice(0,2).join('·'))}</span>
+          <span class="devline">${esc(e.device.slice(0, 3).join('·'))}</span>
           <button class="star ${isFav(e.id)?'on':''}" data-star="${e.id}" aria-label="즐겨찾기" aria-pressed="${isFav(e.id)}">★</button></div>
         <div class="card-cause">${esc(e.kind === 'led' ? e.display + ' — ' + e.cause : e.cause)}</div>
       </div>
@@ -1813,9 +1904,11 @@ function openSheet(e){
   sheetEntry = e;
   if (e && e.id){ pushRecent(e.id); }
   const b = brandMap[e.brand] || {name:'', color:'#666'};
-  $('#shCode').textContent = e.kind === 'led' ? e.display : (e.codes[0] || e.display);
-  $('#shCode').classList.toggle('small', e.kind === 'led' || (e.codes[0] || '').length > 10);
+  $('#shCode').textContent = e.kind === 'led' ? e.display : matchCode(e, state.q);
+  $('#shCode').classList.toggle('small', e.kind === 'led' || matchCode(e, state.q).length > 10);
+  const ser = seriesOf(e)[0];
   $('#shMeta').innerHTML = `<span class="pill brand" style="background:${b.color}">${esc(e.brandName)}</span>
+    <span class="pill ser s-${esc(ser)}">${esc(seriesText(e))}</span>
     <span class="pill">${esc(e.device.join(' · '))}</span>
     <span class="pill">${esc(e.category)}</span>
     <span>${esc(e.section)}</span>`;
@@ -1858,11 +1951,12 @@ $('#shCopy').addEventListener('click', () => {
   if (!sheetEntry) return;
   const e = sheetEntry;
   const txt = [
-    `[${e.brandName}] ${e.kind === 'led' ? e.display : e.codes[0] || e.display}`,
+    `[${e.brandName}] ${e.kind === 'led' ? e.display : matchCode(e, state.q) || e.display}`,
+    `표기: ${seriesText(e)} / 기종: ${e.device.join('·')}`,
     `표시: ${e.display}`,
-    `기종: ${e.device.join('·')} / ${e.section}`,
     `원인: ${e.cause}`,
     e.steps && e.steps.length ? `점검: ${e.steps.map((s,i) => (i+1) + ') ' + s).join(' ')}` : '',
+    `섹션: ${e.section}`,
     `리셋: ${e.reset}`
   ].filter(Boolean).join('\n');
   copyText(txt);
