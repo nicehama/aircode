@@ -5,13 +5,16 @@
 - **배포 주소: https://aircode-zip.vercel.app** (Vercel · 푸시하면 자동 재배포)
 - GitHub Pages 사본: https://nicehama.github.io/aircode/
 - 저장소: https://github.com/nicehama/aircode
-- 영상·사진 분석은 브라우저 안에서만 돌고 어디로도 전송되지 않습니다. 회원가입·로그인만 Supabase Auth 를 쓰며, 브라우저에는 **Project URL + Publishable key** 만 들어갑니다(Secret key 는 저장소·앱에 넣지 않습니다).
+- LED **영상** 판독은 브라우저(기기) 안에서만 돌고 어디로도 전송되지 않습니다. **사진 1장 AI 판독**(로그인 회원 전용, Vercel 서버 API)만 사용자가 고른 사진 1장을 Vercel Serverless Function → Google Gemini API로 보내 판독합니다. API 키는 서버 환경변수(`GEMINI_API_KEY`)에만 두고 저장소·브라우저에 넣지 않습니다.
+- 회원가입·로그인은 Supabase Auth 를 쓰며, 브라우저에는 **Project URL + Publishable key** 만 들어갑니다(Secret key 는 저장소·앱에 넣지 않습니다).
 
 ## 구조
 
 ```
 index.html                  배포되는 앱 (GitHub Pages 진입점, 빌드 결과물)
 .nojekyll                   GitHub Pages 가 Jekyll 처리 없이 정적 파일로 서빙
+api/photo-ai.js             사진 1장 AI 판독 API (Vercel Serverless Function · 로그인 검증·크기/MIME 제한·키 미연결 폴백)
+vercel.json                 api/photo-ai.js maxDuration 30초 설정
 app-aircon-prototype/       앱 소스
   app_template.html         앱 원본 (수정은 여기서)
   build_app.py              템플릿 + JSON + 표시판 데이터 + 아이콘 + QR + 매니페스트 → 단일 HTML
@@ -38,10 +41,31 @@ cd .. && git add -A && git commit -m "update app" && git push origin main && git
 
 ## 앱 구성
 
-- **검색**: 706건(삼성 C·E 분리), 브랜드·시리즈·기기종류 필터, 숫자 통합 검색, ★ 즐겨찾기, 최근 본 코드 — **무료 공개**
-- **LED 찾기**: 영상·사진을 올리면 점멸 횟수(적/녹)를 실측해 `CH21` 같은 코드로 매칭 (LG 실외기·LG 실내기·캐리어·삼성 4WAY) — **회원 전용**
+- **검색**: 706건(삼성 C·E 분리), 브랜드·시리즈·기기종류 필터, 숫자 통합 검색, **증상 한 줄 검색**(‘찬바람 안 나옴’·‘실내기 물 떨어짐’ 등 — API 키 없이 로컬 증상 사전으로 동작), ★ 즐겨찾기, 최근 본 코드 — **무료 공개**
+- **LED 찾기**: 영상으로 LED 점멸 판독, 표시부 아이콘·램프 눌러 찾기, LG 카운터, 삼성 조합기, **사진 1장 AI 판독**(Vercel 서버 API · 키 미연결 시 안내+기존 도구 폴백) — **회원 전용**
 - **현장 진단**: 고장 계열 8종 → 단계별 조치 → 해결/부품 교체 판정 + 제조사 고객센터 전화 — **회원 전용**
 - **더보기**: 로그인 상태·로그인/로그아웃, 교육 자료, 교육생 배포 QR, 제조사 고객센터 8곳 — **무료 공개**
+
+## v18 쾌적하마 핑크 테마 · 사진 1장 AI 판독 · 증상 한 줄 검색 (2026-12-27)
+
+- **브랜드 컬러**: 메인 `#ED2968`(쾌적하마 공식 핑크), 연핑크 보조 `#FDF2F6`(배경)·`#FCE6ED`(소프트)·`#FBD6E2`. 흰 글자가 올라가는 버튼·칩은 대비 4.5:1 이상인 진한 핑크 `#D01B58`, 흰 배경 위 글자는 `#C41E54`를 쓴다. 성공·해결(초록 `#127A4C`/`#E8F7EF`), 경고(노랑·주황), 오류·위험(빨강 `#C62828`)은 브랜드 핑크와 분리 유지. 다크 카드·코드 배지는 딥 와인(`#2B0E1B`~`#3A1424`), LED 램프·제조사·카테고리 색은 그대로.
+- **증상 한 줄 검색**: 검색 탭의 ‘증상으로 찾기’ 칩 8종(찬바람 안 나옴·실내기 물 떨어짐·실외기 안 돔·소리·진동 심함·전원 안 켜짐·리모컨 안 먹힘·난방 안 됨·과부하·차단기)과 자유 입력 문장을 로컬 `SYMPTOM_DICT`(패턴·가중치 terms/cats)로 감지해 706건 DB의 원인·점검·분류 문구를 점수화한다. API 키 없이 동작하며, 코드 검색(E101·CH21·604)은 기존 경로 그대로다. 추후 자연어 AI 추천은 `detectSymptoms`·`symptomRawScore` 확장점으로 붙일 수 있다.
+- **사진 1장 AI 판독** (`POST /api/photo-ai`): LED 찾기 탭(회원 전용)에서 표시부·에러코드·램프 사진 1장을 올리면 Vercel Serverless Function이 Supabase 세션과 회원 정보(이름·전화번호)를 확인한 뒤 Gemini Vision으로 브랜드·표시 코드·의심 코드·현장 조치를 읽고, 706건 DB와 대조해 카드(코드 배지·원인·신뢰도)로 돌려준다. 카드를 누르면 기존 코드 상세 시트가 열린다.
+  - 제한: JPEG·PNG·WEBP, 디코딩 후 3MB 이하(앱이 1280px·JPEG로 자동 축소), 요청당 1장, 서버 실행 최대 30초. 키·토큰·원본 사진은 저장하지 않는다.
+  - **키 미연결 폴백**: `GEMINI_API_KEY`가 없으면 API는 503 `AI_KEY_NOT_CONFIGURED`와 안내 문구를 돌려주고, 화면은 깨지지 않고 “서버 키가 아직 설정되지 않았습니다” 안내 + [표시부 아이콘·램프 눌러 찾기로 이동] 버튼을 띄운다. 영상 판독·표시부 찾기는 그대로 동작한다.
+  - **GitHub Pages(정적 사본)**: `/api`가 없으므로 사진 AI 판독 카드에 “Vercel 앱에서만 사용 가능” 안내와 [Vercel 앱에서 열기] 링크를 보여 준다. 검색·증상 검색·표시부 찾기·영상 판독은 GitHub Pages에서도 그대로 동작.
+  - 개인정보 처리방침에 “사진 AI 판독을 누른 사진 1장이 Vercel·Google Gemini API로 전송되며 저장하지 않음”을 반영했다.
+
+### Vercel 환경변수
+
+| 이름 | 필수 | 설명 |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | **필수** (사진 AI 판독용) | Google AI Studio Gemini API 키. 서버 환경변수에만 두며 브라우저·저장소에 넣지 않는다. 없으면 사진 AI만 안내 문구로 폴백. |
+| `GEMINI_MODEL` | 선택 | 기본 `gemini-2.5-flash` (비전 지원 모델) |
+| `SUPABASE_URL` | 선택 | 기본 내장 값(공개 Project URL)과 같은 프로젝트면 설정 불필요 |
+| `SUPABASE_ANON_KEY` | 선택 | 기본 내장 publishable key. 공개용 키이며 Secret/Service role 키는 쓰지 않는다 |
+
+설정 위치: Vercel 프로젝트 `aircode-zip` → Settings → Environment Variables → Production(필요 시 Preview)에 추가 → 재배포(Redeploy).
 
 ## v17 코드 전수 정비 — 삼성 6xx(C·E 분리)·9xx, LG CH 계열, 시리즈 배지·통합 숫자 검색 (2026-12-13)
 

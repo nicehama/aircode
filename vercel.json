@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/photo-ai.js": {
+      "maxDuration": 30
+    }
+  }
+}

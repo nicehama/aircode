@@ -375,6 +375,63 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;p
 .note-card{background:#FFFBF3;border:1px solid #F5E6CB;border-radius:12px;padding:11px 12px;font-size:11.5px;color:#7A5A24;line-height:1.6}
 .note-card b{color:#8A4B12}
 
+/* ---------- v18: 사진 1장 AI 판독 (Vercel 서버 API) ---------- */
+.photo-card{margin:0 14px 14px;background:#fff;border:1px solid #F4E3E9;border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.photo-head{display:flex;align-items:center;gap:9px}
+.photo-head .tool-ico{width:32px;height:32px;border-radius:10px}
+.photo-tt{flex:1;min-width:0}
+.photo-tt b{display:block;font-size:14px;font-weight:800;letter-spacing:-.2px}
+.photo-tt span{font-size:11px;color:var(--muted)}
+.photo-tag{font-size:10px;font-weight:800;color:var(--primary-ink);background:var(--primary-soft);border:1px solid #F3C6D6;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.photo-desc{font-size:11.8px;line-height:1.55;color:var(--ink2);margin:9px 1px 11px}
+.photo-actions{display:flex;gap:8px}
+.photo-btn{flex:1;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:-.2px;border:1.5px solid #F3BCCF;background:#fff;color:var(--primary-ink);cursor:pointer}
+.photo-btn.primary{background:var(--primary-strong);border-color:var(--primary-strong);color:#fff}
+.photo-btn svg{width:16px;height:16px}
+.photo-btn:active{filter:brightness(.96)}
+.photo-preview{margin-top:11px;border:1px solid #F4E3E9;border-radius:12px;overflow:hidden;background:#FFF8FA}
+.photo-preview[hidden]{display:none}
+.photo-preview img{display:block;width:100%;max-height:220px;object-fit:contain;background:#1C0810}
+.photo-pv-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;font-size:11px;color:var(--muted)}
+.photo-pv-row button{font-size:11.5px;font-weight:800;color:var(--primary-ink);text-decoration:underline;text-underline-offset:2px}
+.photo-status{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.55;font-weight:600}
+.photo-status[hidden]{display:none}
+.photo-status.load{background:var(--primary-soft);border:1px solid #F3C6D6;color:#8A1238;display:flex;align-items:center;gap:8px}
+.photo-status.warn{background:var(--warn-bg);border:1px solid #F0DDBB;color:#6E4310}
+.photo-status.err{background:#FDECEA;border:1px solid #F3C2BC;color:#B3261E}
+.photo-status.ok{background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok-ink)}
+.photo-status .ph-spin{width:15px;height:15px;border-radius:50%;border:2.5px solid #F3BCCF;border-top-color:var(--primary);animation:phspin .8s linear infinite;flex:none}
+@keyframes phspin{to{transform:rotate(360deg)}}
+.photo-status .ph-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.photo-status button,.photo-status a{height:36px;border-radius:10px;padding:0 11px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.photo-status button.fb{background:#fff;border:1.5px solid #F3BCCF;color:var(--primary-ink)}
+.photo-status a.ext{background:var(--primary-strong);color:#fff;text-decoration:none}
+.photo-result{margin-top:11px}
+.photo-result[hidden]{display:none}
+.photo-sum{background:#FFF8FA;border:1px solid #F4E3E9;border-radius:12px;padding:11px 12px}
+.ph-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.ph-tag{font-size:10.5px;font-weight:800;border-radius:7px;padding:2px 7px;background:#fff;border:1px solid #F3C6D6;color:var(--primary-ink)}
+.ph-tag.brand{background:var(--primary-strong);border-color:var(--primary-strong);color:#fff}
+.ph-summary{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink);font-weight:600}
+.ph-icons{margin-top:6px;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.ph-sec{font-size:11px;font-weight:800;color:var(--primary-ink);letter-spacing:.2px;margin:12px 2px 4px;display:flex;align-items:center;justify-content:space-between}
+.ph-sec span{font-size:10.5px;color:var(--muted);font-weight:600}
+.ph-match{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:#fff;border:1px solid #F4E3E9;border-radius:12px;padding:9px 10px;margin-top:6px;box-shadow:0 1px 3px rgba(58,20,36,.05)}
+.ph-match:active{background:#FFF6F9}
+.ph-code{flex:none;min-width:58px;padding:5px 7px;border-radius:9px;background:#3A1424;color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:800;text-align:center}
+.ph-main{flex:1;min-width:0}
+.ph-main b{display:block;font-size:12.5px;font-weight:700;line-height:1.4;color:var(--ink)}
+.ph-main span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.ph-go{flex:none;color:#C3D0D6;font-size:15px;font-weight:800}
+.ph-steps{margin:4px 0 0;padding:0;list-style:none;counter-reset:phs}
+.ph-steps li{counter-increment:phs;position:relative;padding:4px 0 4px 21px;font-size:12px;line-height:1.55;color:var(--ink2)}
+.ph-steps li::before{content:counter(phs);position:absolute;left:0;top:4px;width:15px;height:15px;border-radius:50%;background:var(--primary-strong);color:#fff;font-size:9px;font-weight:800;display:grid;place-items:center}
+.ph-need{margin-top:9px;background:var(--warn-bg);border:1px solid #F0DDBB;border-radius:10px;padding:8px 10px;font-size:11.8px;line-height:1.55;color:#6E4310;font-weight:600}
+.ph-cand{font-size:11.8px;line-height:1.55;color:var(--ink2);margin-top:5px;padding-left:9px;border-left:3px solid #F3BCCF}
+.ph-cand b{color:var(--ink);font-family:ui-monospace,Menlo,monospace}
+.ph-model{margin-top:10px;font-size:10.5px;color:var(--muted);line-height:1.5}
+.ph-note{font-size:10.5px;color:var(--muted);line-height:1.55;margin:9px 1px 0}
+
 /* ---------- 현장 진단 ---------- */
 .bar{height:7px;border-radius:99px;background:#F4E3E9;margin-top:9px;overflow:hidden}
 .bar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#ED2968,#FF8FB0);transition:width .3s}
@@ -1020,6 +1077,29 @@ body.authed .gate{display:none !important}
         </div>
         <div class="ai-result" id="aiResult"></div>
         <p class="demo-note" id="demoNote">영상은 기기 내에서만 실시간 분석되며 외부로 전송되지 않습니다.</p>
+      </div>
+
+      <!-- v18: 사진 1장 AI 판독 (Vercel 서버 API · 로그인 회원 전용) -->
+      <div class="photo-card" id="photoAiCard">
+        <div class="photo-head">
+          <span class="tool-ico"><svg><use href="#i-cam"/></svg></span>
+          <span class="photo-tt"><b>사진 1장 AI 판독</b><span>표시부·에러코드·램프 사진으로 후보 찾기</span></span>
+          <span class="photo-tag">서버 AI</span>
+        </div>
+        <p class="photo-desc">표시부·에러코드·깜빡이는 램프를 사진 <b>1장</b> 찍거나 올리면 서버 AI가 브랜드·의심 코드·현장 조치를 읽어 줍니다. 사진은 판독을 위해서만 서버로 보내고 저장하지 않습니다.</p>
+        <div class="photo-actions">
+          <label class="photo-btn primary" for="photoCam"><svg><use href="#i-cam"/></svg>사진 찍기</label>
+          <input id="photoCam" type="file" accept="image/*" capture="environment" style="display:none">
+          <label class="photo-btn" for="photoFile"><svg><use href="#i-upload"/></svg>사진 고르기</label>
+          <input id="photoFile" type="file" accept="image/*" style="display:none">
+        </div>
+        <div class="photo-preview" id="photoPreview" hidden>
+          <img id="photoImg" alt="판독할 사진 미리보기">
+          <div class="photo-pv-row"><span id="photoFileInfo"></span><button type="button" id="photoAgainBtn">다른 사진</button></div>
+        </div>
+        <div class="photo-status" id="photoStatus" role="status" hidden></div>
+        <div class="photo-result" id="photoResult" hidden></div>
+        <p class="photo-note" id="photoNote">AI 판독 결과는 참고용입니다. 최종 확인은 제품 표시부와 제조사 공식 표로 해 주세요. 이 기능은 Vercel 앱에서만 동작하며, GitHub Pages 정적 사본에서는 표시부 아이콘·램프 눌러 찾기·영상 판독을 이용해 주세요.</p>
       </div>
 
             <div class="sec-head"><div class="sec-title"><span class="num">2</span>직접 찾기</div><div class="sec-sub">AI 없이도 바로</div></div>
@@ -30181,6 +30261,204 @@ function initHowto(){
   window.addEventListener('appinstalled', () => toast('홈 화면에 추가했습니다'));
 }
 
+/* ------------------------------------------------ v18: 사진 1장 AI 판독 (Vercel /api/photo-ai) */
+const PHOTO_STATIC = (location.protocol === 'file:') || /(^|\.)github\.io$/i.test(location.hostname || '');
+const PHOTO_VERCEL_URL = 'https://aircode-zip.vercel.app';
+let photoBusy = false;
+
+function photoSetStatus(kind, html, opts){
+  const el = $('#photoStatus'); if (!el) return;
+  if (!kind){ el.hidden = true; el.className = 'photo-status'; el.innerHTML = ''; return; }
+  el.hidden = false; el.className = 'photo-status ' + kind; el.innerHTML = html;
+  if (opts && opts.bind){
+    $$('#photoStatus [data-photo-fallback]').forEach(b => b.addEventListener('click', () => {
+      const t = $('#toolPanel'); if (!t) return;
+      t.classList.add('open');
+      t.scrollIntoView({ block: 'start' });
+      toast('표시부 아이콘·램프 눌러 찾기로 이동했습니다');
+    }));
+    $$('#photoStatus [data-photo-login]').forEach(b => b.addEventListener('click', () => {
+      if (window.AIR_AUTH) window.AIR_AUTH.open('login', '사진 AI 판독은 회원 전용입니다. 로그인하시면 이어서 이용하실 수 있습니다.');
+    }));
+  }
+}
+function photoFallbackLinks(showVercel){
+  return `<div class="ph-links">`
+    + `<button type="button" class="fb" data-photo-fallback>표시부 아이콘·램프 눌러 찾기로 이동</button>`
+    + (showVercel ? `<a class="ext" href="${PHOTO_VERCEL_URL}" target="_blank" rel="noopener">Vercel 앱에서 열기</a>` : '')
+    + `</div>`;
+}
+function photoStaticNotice(){
+  photoSetStatus('warn',
+    `<b>사진 AI 판독은 서버 기능이라 Vercel 앱에서만 쓸 수 있습니다.</b><br>`
+    + `지금 화면은 GitHub Pages 정적 사본입니다. 아래 <b>표시부 아이콘·램프 눌러 찾기</b>와 위 <b>영상으로 LED 점멸 판독</b>은 이 화면에서도 그대로 동작합니다.`
+    + photoFallbackLinks(true), { bind: true });
+}
+function photoReset(keepNotice){
+  const pv = $('#photoPreview'), res = $('#photoResult');
+  if (pv) pv.hidden = true;
+  if (res){ res.hidden = true; res.innerHTML = ''; }
+  const img = $('#photoImg'); if (img) img.removeAttribute('src');
+  const info = $('#photoFileInfo'); if (info) info.textContent = '';
+  photoSetStatus('', '');
+  if (keepNotice && PHOTO_STATIC) photoStaticNotice();
+}
+function photoToData(file){
+  return new Promise((resolve, reject) => {
+    if (!file) return reject({ code: 'NO_FILE' });
+    if (file.type && !/^image\//i.test(file.type)) return reject({ code: 'UNSUPPORTED_MEDIA_TYPE' });
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const MAX = 1280;
+        const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        if (!iw || !ih) throw new Error('empty');
+        const scale = Math.min(1, MAX / Math.max(iw, ih));
+        const w = Math.max(1, Math.round(iw * scale)), h = Math.max(1, Math.round(ih * scale));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        let dataUrl = c.toDataURL('image/jpeg', 0.84);
+        // 3MB 제한(서버)에 걸리지 않게 아주 큰 사진은 품질을 한 번 더 낮춘다
+        const rawLen = dataUrl.length - dataUrl.indexOf(',') - 1;
+        if (rawLen * 3 / 4 > 2.6 * 1024 * 1024) dataUrl = c.toDataURL('image/jpeg', 0.72);
+        URL.revokeObjectURL(url);
+        const len = dataUrl.length - dataUrl.indexOf(',') - 1;
+        resolve({ dataUrl: dataUrl, mime: 'image/jpeg', width: w, height: h, bytes: Math.round(len * 3 / 4) });
+      } catch (err){ URL.revokeObjectURL(url); reject({ code: 'INVALID_IMAGE' }); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject({ code: 'INVALID_IMAGE' }); };
+    img.src = url;
+  });
+}
+async function photoCallApi(payload){
+  const token = (window.AIR_AUTH && typeof window.AIR_AUTH.token === 'function') ? window.AIR_AUTH.token() : null;
+  if (!token) return { ok: false, status: 401, body: { error: 'AUTH_REQUIRED', message: '로그인이 필요합니다. 다시 로그인해 주세요.' } };
+  let res;
+  try {
+    res = await fetch('/api/photo-ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify(payload)
+    });
+  } catch (e){ return { ok: false, status: 0, body: { error: 'NETWORK', message: '사진 AI 서버에 연결하지 못했습니다.' } }; }
+  let body = null;
+  try { body = await res.json(); } catch (e){ body = null; }
+  if (!body || typeof body !== 'object') {
+    return { ok: false, status: res.status, body: { error: 'NOT_API', message: '사진 AI 서버 응답을 읽지 못했습니다.' } };
+  }
+  return { ok: res.ok, status: res.status, body: body };
+}
+function photoShowError(ret){
+  const b = (ret && ret.body) || {};
+  const code = b.error || '';
+  if (code === 'AI_KEY_NOT_CONFIGURED'){
+    photoSetStatus('warn',
+      `<b>사진 1장 AI 판독은 지금 준비 중입니다.</b><br>`
+      + `사진 판독 서버 키(GEMINI_API_KEY)가 아직 연결되지 않았습니다. (관리자: Vercel 환경변수에 추가)<br>`
+      + `지금은 아래 <b>표시부 아이콘·램프 눌러 찾기</b>와 위 <b>영상으로 LED 점멸 판독</b>을 그대로 쓰실 수 있습니다.`
+      + photoFallbackLinks(false), { bind: true });
+    return;
+  }
+  if (code === 'AUTH_REQUIRED'){
+    photoSetStatus('err', `<b>로그인이 필요합니다.</b><br>${esc(b.message || '로그인 정보가 만료되었습니다. 다시 로그인해 주세요.')}`
+      + `<div class="ph-links"><button type="button" class="fb" data-photo-login>로그인 화면 열기</button></div>`, { bind: true });
+    return;
+  }
+  if (code === 'PROFILE_INCOMPLETE' || code === 'AI_BUSY' || code === 'AI_TIMEOUT' || code === 'AI_NO_RESULT' || code === 'IMAGE_TOO_LARGE' || code === 'UNSUPPORTED_MEDIA_TYPE'){
+    photoSetStatus('warn', `<b>${esc(b.message || '사진을 다시 확인해 주세요.')}</b>`, { bind: true });
+    return;
+  }
+  if ((ret && ret.status === 0) || code === 'NOT_API' || code === 'NETWORK'){
+    photoSetStatus('warn',
+      `<b>사진 AI 서버에 연결하지 못했습니다.</b><br>인터넷 연결을 확인하고, 정적 사본(GitHub Pages)이라면 Vercel 앱에서 이용해 주세요.`
+      + photoFallbackLinks(true), { bind: true });
+    return;
+  }
+  photoSetStatus('err',
+    `<b>사진을 판독하지 못했습니다.</b><br>${esc(b.message || '잠시 뒤 다시 시도해 주세요.')}`
+    + `<div class="ph-links"><button type="button" class="fb" data-photo-fallback>표시부 아이콘·램프 눌러 찾기로 이동</button></div>`, { bind: true });
+}
+function photoRenderResult(res){
+  const a = res.analysis || {}, ms = res.matches || [];
+  const el = $('#photoResult'); if (!el) return;
+  el.hidden = false;
+  const tags = [];
+  if (a.brandName || a.brand) tags.push(`<span class="ph-tag brand">${esc(a.brandName || a.brand)}</span>`);
+  if (a.deviceType) tags.push(`<span class="ph-tag">${esc(a.deviceType)}</span>`);
+  if (a.displayType) tags.push(`<span class="ph-tag">${esc(a.displayType)}</span>`);
+  if (a.displayedCode) tags.push(`<span class="ph-tag">표시 코드 ${esc(a.displayedCode)}</span>`);
+  let html = `<div class="photo-sum"><div class="ph-tags">${tags.join('') || '<span class="ph-tag">사진 판독 결과</span>'}</div>`;
+  if (a.summary) html += `<p class="ph-summary">${esc(a.summary)}</p>`;
+  if (a.visibleIcons && a.visibleIcons.length) html += `<div class="ph-icons"><b>보이는 표시:</b> ${esc(a.visibleIcons.join(', '))}</div>`;
+  html += `</div>`;
+  if (ms.length){
+    html += `<div class="ph-sec">의심 코드 후보 <span>${ms.length}건 · 눌러서 상세 보기</span></div>`;
+    html += ms.map(m => `<button type="button" class="ph-match" data-photo-open="${esc(m.id)}">
+      <span class="ph-code">${esc(m.matchedCode || (m.codes && m.codes[0]) || m.display || '')}</span>
+      <span class="ph-main"><b>${esc(m.cause)}</b><span>${esc(m.brandName || '')} · ${esc(m.category || '')}${typeof m.confidence === 'number' ? ' · 신뢰도 ' + Math.round(m.confidence * 100) + '%' : ''}</span></span>
+      <span class="ph-go">›</span></button>`).join('');
+  } else {
+    html += `<div class="ph-sec">의심 코드 후보 <span>0건</span></div>`;
+    html += `<div class="ph-need">사진에서 706건 DB와 바로 일치하는 코드를 찾지 못했습니다. ${a.displayedCode ? `표시 코드 ‘${esc(a.displayedCode)}’로 검색하거나, ` : ''}깜빡이는 아이콘·램프를 아래 <b>표시부 아이콘·램프 눌러 찾기</b>에서 직접 눌러 확인해 보세요.</div>`;
+  }
+  if (a.candidates && a.candidates.length){
+    html += `<div class="ph-sec">AI가 본 후보 <span>참고</span></div>`
+      + a.candidates.map(c => `<div class="ph-cand"><b>${esc(c.code)}</b>${c.reason ? ' — ' + esc(c.reason) : ''}${typeof c.confidence === 'number' ? ` <span>(${Math.round(c.confidence * 100)}%)</span>` : ''}</div>`).join('');
+  }
+  if (a.nextSteps && a.nextSteps.length){
+    html += `<div class="ph-sec">다음 확인 단계 <span>AI 제안</span></div><ol class="ph-steps">${a.nextSteps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
+  }
+  if (a.needMore) html += `<div class="ph-need"><b>추가로 찍으면 좋은 것:</b> ${esc(a.needMore)}</div>`;
+  html += `<div class="ph-model">AI 모델: ${esc(res.model || '')} · 사진은 판독 후 저장하지 않습니다.</div>`;
+  el.innerHTML = html;
+  $$('#photoResult [data-photo-open]').forEach(b => b.addEventListener('click', () => {
+    const e = entryById(b.dataset.photoOpen);
+    if (e) openSheet(e); else toast('코드 상세를 찾지 못했습니다');
+  }));
+}
+async function photoAnalyzeFile(file){
+  if (!file || photoBusy) return;
+  if (PHOTO_STATIC){ photoStaticNotice(); return; }
+  photoBusy = true;
+  const resEl = $('#photoResult'); resEl.hidden = true; resEl.innerHTML = '';
+  photoSetStatus('load', '<span class="ph-spin"></span><span>사진을 준비하는 중…</span>');
+  let data;
+  try { data = await photoToData(file); }
+  catch (err){
+    photoBusy = false;
+    photoSetStatus('warn', '<b>이 사진을 열지 못했습니다.</b><br>JPEG·PNG 사진으로 다시 찍거나 골라 주세요. (아이폰 HEIC 사진은 화면 캡처·카메라 촬영으로 다시 찍어 주세요.)');
+    return;
+  }
+  $('#photoImg').src = data.dataUrl;
+  $('#photoPreview').hidden = false;
+  $('#photoFileInfo').textContent = `${data.width}×${data.height} · ${Math.max(1, Math.round(data.bytes / 1024))}KB`;
+  photoSetStatus('load', '<span class="ph-spin"></span><span>AI가 사진을 읽고 있습니다… 10~20초 걸릴 수 있습니다</span>');
+  const ret = await photoCallApi({ image: data.dataUrl });
+  photoBusy = false;
+  if (ret.ok && ret.body && ret.body.ok){
+    photoSetStatus('ok', '판독이 끝났습니다. 아래 후보와 조치를 확인하세요.');
+    photoRenderResult(ret.body);
+    return;
+  }
+  photoShowError(ret);
+}
+function initPhotoAi(){
+  const cam = $('#photoCam'), file = $('#photoFile');
+  const onPick = e => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (f) photoAnalyzeFile(f);
+  };
+  if (cam) cam.addEventListener('change', onPick);
+  if (file) file.addEventListener('change', onPick);
+  const again = $('#photoAgainBtn');
+  if (again) again.addEventListener('click', () => { if (!photoBusy) photoReset(true); });
+  if (PHOTO_STATIC) photoStaticNotice();
+}
+
 /* ------------------------------------------------ 시작 */
 window.AIR_TOAST = toast;
 buildChips();
@@ -30194,6 +30472,7 @@ initDx();
 initPromo();
 initQr();
 initHowto();
+initPhotoAi();
 </script>
 
 <script type="module">
@@ -30577,6 +30856,7 @@ window.AIR_AUTH = {
   isAuthed(){ return !!(session && session.user && profileComplete()); },
   user(){ return (session && session.user) || null; },
   profile(){ return profile; },
+  token(){ return (session && session.access_token) || null; },
   open, close, signOut,
   reload(){ boot(); }
 };
