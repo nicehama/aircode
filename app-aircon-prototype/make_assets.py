@@ -20,7 +20,7 @@ m = qr.get_matrix()
 n = len(m)
 
 
-def qr_svg(matrix, module=8, quiet=3, dark='#0B2E3A', light='#FFFFFF'):
+def qr_svg(matrix, module=8, quiet=3, dark='#2B0E1B', light='#FFFFFF'):
     n = len(matrix)
     size = (n + quiet * 2) * module
     # 한 줄씩 가로로 이어진 검은 모듈을 path 로 묶어 파일을 작게 만든다
@@ -51,16 +51,16 @@ open(os.path.join(OUT, 'qr_site.txt'), 'w', encoding='utf-8').write(json.dumps(
 # ---------------- 아이콘 ----------------
 ICON_SVG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
             '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-            '<stop offset="0" stop-color="#0E8A80"/><stop offset="1" stop-color="#0B4A5A"/>'
+            '<stop offset="0" stop-color="#ED2968"/><stop offset="1" stop-color="#8F1642"/>'
             '</linearGradient></defs>'
             '<rect width="512" height="512" rx="112" fill="url(#g)"/>'
-            '<g fill="none" stroke="#EAFBF8" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">'
+            '<g fill="none" stroke="#FFF0F4" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">'
             '<path d="M118 300c0-78 62-140 138-140s138 62 138 140"/>'
             '<path d="M118 300h276"/>'
             '<path d="M180 300v46M240 300v64M300 300v46M360 300v40"/>'
             '<path d="M214 208l42 46 42-46"/>'
             '</g>'
-            '<circle cx="256" cy="126" r="26" fill="#38E1C6"/>'
+            '<circle cx="256" cy="126" r="26" fill="#FFC2D3"/>'
             '</svg>')
 open(os.path.join(OUT, 'icon.svg'), 'w', encoding='utf-8').write(ICON_SVG)
 
@@ -72,7 +72,7 @@ for px in (180, 512):
     # 그라데이션 배경
     for y in range(px):
         t = y / max(1, px - 1)
-        c = (int(14 + (11 - 14) * t), int(138 + (74 - 138) * t), int(128 + (90 - 128) * t), 255)
+        c = (int(237 + (143 - 237) * t), int(41 + (22 - 41) * t), int(104 + (66 - 104) * t), 255)
         d.line([(0, y), (px, y)], fill=c)
     # 둥근 모서리 마스크
     mask = Image.new('L', (px, px), 0)
@@ -83,18 +83,18 @@ for px in (180, 512):
     lw = max(2, int(px * 0.05))
     # 지붕(아치) + 본체
     d.arc([int(px * .23), int(px * .31), int(px * .77), int(px * .78)], 180, 360,
-          fill=(234, 251, 248, 255), width=lw)
+          fill=(255, 240, 244, 255), width=lw)
     d.line([(int(px * .23), int(px * .585)), (int(px * .77), int(px * .585))],
-           fill=(234, 251, 248, 255), width=lw)
+           fill=(255, 240, 244, 255), width=lw)
     for i, (fx, fh) in enumerate([(.35, .09), (.47, .125), (.59, .09), (.70, .075)]):
         y0 = int(px * .585)
         d.line([(int(px * fx), y0), (int(px * fx), y0 + int(px * fh))],
-               fill=(234, 251, 248, 255), width=lw)
+               fill=(255, 240, 244, 255), width=lw)
     d.line([(int(px * .42), int(px * .40)), (int(px * .50), int(px * .49)), (int(px * .58), int(px * .40))],
-           fill=(234, 251, 248, 255), width=lw, joint='curve')
+           fill=(255, 240, 244, 255), width=lw, joint='curve')
     rr = int(px * .05)
     cxp, cyp = int(px * .5), int(px * .245)
-    d.ellipse([cxp - rr, cyp - rr, cxp + rr, cyp + rr], fill=(56, 225, 198, 255))
+    d.ellipse([cxp - rr, cyp - rr, cxp + rr, cyp + rr], fill=(255, 194, 211, 255))
     base.save(os.path.join(OUT, 'icon-%d.png' % px))
 
 print('assets:', os.listdir(OUT), '| QR version', qr.version, 'modules', n)

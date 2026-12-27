@@ -46,8 +46,8 @@ manifest = {
     'start_url': SITE_URL,
     'scope': SITE_URL,
     'display': 'standalone',
-    'background_color': '#F1F5F6',
-    'theme_color': '#0B6E6E',
+    'background_color': '#FDF2F6',
+    'theme_color': '#ED2968',
     'icons': [
         {'src': 'data:image/svg+xml;base64,' + b64(icon_svg), 'sizes': 'any', 'type': 'image/svg+xml', 'purpose': 'any'},
         {'src': 'data:image/png;base64,' + b64(os.path.join(assets, 'icon-180.png')), 'sizes': '180x180', 'type': 'image/png'},
