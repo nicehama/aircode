@@ -93,6 +93,22 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;p
 .list-head span{font-size:11.5px;color:var(--muted)}
 .quick{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
 .quick::-webkit-scrollbar{display:none}
+/* ---------- v18: 증상 한 줄 검색 ---------- */
+.sym-box{margin:0 14px 10px;background:#fff;border:1px solid #F4E3E9;border-radius:14px;padding:11px 12px 12px;box-shadow:0 1px 3px rgba(58,20,36,.05)}
+.sym-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sym-head b{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+.sym-head span{font-size:11px;color:var(--muted)}
+.sym-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sym-chips button{font-size:12.5px;font-weight:700;color:var(--primary-ink);background:var(--primary-soft);border:1px solid #F3C6D6;border-radius:999px;padding:8px 11px;line-height:1.25;letter-spacing:-.2px}
+.sym-chips button.on{background:var(--primary-strong);border-color:var(--primary-strong);color:#fff}
+.sym-chips button:active{background:#FBD6E2}
+.sym-chips button.on:active{background:#A3143F}
+.sym-banner{margin:0 14px 10px;background:var(--primary-soft);border:1px solid #F3C6D6;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.55;color:#8A1238}
+.sym-banner[hidden]{display:none}
+.sym-banner .sb-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px}
+.sym-banner .sb-tag{font-size:11px;font-weight:800;background:#fff;border:1px solid #F3BCCF;color:var(--primary-ink);border-radius:7px;padding:2px 7px}
+.sym-banner b{color:#7A0F30}
+.sym-banner .sb-note{display:block;font-size:11px;color:#7A4757;margin-top:4px;line-height:1.5}
 .quick button{flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:700;
   color:var(--primary-ink);background:var(--primary-soft);border-radius:9px;padding:6px 10px}
 .cards{padding:0 14px 8px;display:flex;flex-direction:column;gap:9px}
@@ -903,7 +919,7 @@ body.authed .gate{display:none !important}
     <div id="topSearch">
       <div class="searchbox" id="searchbox">
         <svg><use href="#i-search"/></svg>
-        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="코드·증상 검색 (604 · E604 · CH21 · 통신)">
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="코드·증상 검색 (E604 · CH21 · 찬바람 안 나옴)">
         <button class="clear-btn" id="clearQ" aria-label="지우기">✕</button>
       </div>
     </div>
@@ -919,11 +935,16 @@ body.authed .gate{display:none !important}
         <div class="chip-row" id="viewChips"></div>
       </div>
       <div class="quick" id="quickCodes"></div>
+      <div class="sym-box" id="symBox">
+        <div class="sym-head"><b>증상으로 찾기</b><span>한 줄로 적거나 눌러 보세요</span></div>
+        <div class="sym-chips" id="symptomChips"></div>
+      </div>
       <button class="install-chip" id="howtoChip" data-howto-open="1" aria-haspopup="dialog">
         <span class="ic"><svg><use href="#i-addhome"/></svg></span>
         <span class="tx">바탕화면에 앱처럼 추가하는 법<span>아이폰·안드로이드 그림 순서대로</span></span>
         <span class="cv"><svg><use href="#i-chev"/></svg></span>
       </button>
+      <div class="sym-banner" id="symptomBanner" hidden></div>
       <div class="list-head"><b id="listTitle">전체 코드</b><span id="listCount"></span></div>
       <div class="cards" id="cards"></div>
       <button class="more-btn" id="moreBtn" style="display:none">더 보기</button>
@@ -1639,6 +1660,31 @@ function pushRecent(id){
 }
 function entryById(id){ return DATA.entries.find(e => e.id === id) || null; }
 const quickCodes = ['604','E604','C604','CH21','E101','CH05','E1','F1'];
+/* v18: 증상 한 줄 검색 — 로컬 증상 사전(API 키 없이 동작). terms·cats 가중치로 706건 DB를 점수화한다. */
+const SYMPTOM_DICT = [{"id": "cool", "label": "찬바람 안 나옴", "chip": true, "pats": ["찬바람", "찬바람이안", "냉방안", "냉방이안", "시원하지", "시원치않", "안시원", "덥다", "더워", "더움", "냉기가안", "바람안나", "바람이안나", "바람이약", "바람약", "풍량", "차갑지", "안차가", "냉방불량", "냉방효율", "성능저하"], "terms": {"냉매누설": 10, "냉매부족": 10, "냉매": 6, "부족": 4, "압축기": 4, "인버터": 3, "팽창": 5, "전동변": 5, "eev": 5, "lev": 5, "밸브": 2, "팬모터": 5, "송풍팬": 3, "실내팬": 5, "열교환기": 2, "토출": 2, "흡입": 2, "냉방": 6, "결빙": 3, "동파": 2, "과부하": 2, "압력": 2, "냉기": 2, "압축비": 3, "고압": 2, "저압": 2, "실외30": 4, "실외15": 4, "가스보충": 4}, "cats": {"냉매·압력": 8, "냉매": 8, "인버터·압축기": 6, "인버터": 5, "팬·송풍": 5, "팬": 4}, "tip": "찬바람·냉방 증상은 원인 문구에 그대로 드물어, 냉매·압축기·팬 계통 코드를 우선 보여 줍니다."}, {"id": "leak", "label": "실내기 물 떨어짐", "chip": true, "pats": ["물떨어", "물이떨어", "물샘", "물이새", "물이샘", "누수", "배수", "드레인", "만수", "응축수", "천장에서물", "물방울"], "terms": {"배수펌프": 12, "배수": 10, "드레인": 10, "펌프": 8, "수위": 7, "만수": 8, "플로트": 10, "워터펌프": 10, "워터모터": 9, "워터": 5, "응축수": 10, "배수막힘": 10, "수위감지": 8}, "cats": {"배수": 15}, "tip": "물 떨어짐·누수는 배수펌프·드레인·수위(플로트) 센서 계통 코드부터 확인합니다."}, {"id": "outdoor", "label": "실외기 안 돔", "chip": true, "pats": ["실외기안", "실외기가안", "실외기멈", "실외기꺼", "실외기돌지", "실외기안돌", "실외기안도", "실외기정지", "압축기안", "실외기운전안", "실외기안작동", "실외기팬안"], "terms": {"기동실패": 10, "기동": 5, "압축기": 5, "인버터": 4, "송풍팬": 7, "실외팬": 7, "팬모터": 4, "dc팬": 6, "과부하": 4, "과전류": 4, "전원이끊": 8, "차단기": 5, "정전": 5, "실외기": 3, "전원": 2, "기판": 2, "회전수": 4, "미동작": 6, "정지": 2, "실외팬모터": 7, "제어회로": 3}, "cats": {"인버터·압축기": 10, "인버터": 9, "팬·송풍": 9, "팬": 8, "전원": 4}, "tip": "실외기 정지는 압축기 기동 실패·송풍팬·전원 차단 계통을 우선 봅니다."}, {"id": "noise", "label": "소리·진동 심함", "chip": true, "pats": ["소리", "소음", "진동", "시끄", "덜컹", "울림", "우르릉", "웅웅", "삐걱", "떨림", "드르릉", "요란"], "terms": {"구속": 10, "걸려": 7, "베어링": 10, "진동": 10, "소음": 10, "소리": 8, "울림": 5, "팬": 4, "모터": 4, "압축기": 3, "과부하": 4, "과전류": 4, "회전수": 4, "송풍팬": 6, "실외팬": 6, "팬모터": 6, "실내팬": 5, "dc팬": 5, "ipm": 3, "방열판": 2, "기동실패": 4}, "cats": {"팬·송풍": 12, "팬": 10, "인버터·압축기": 5, "인버터": 5}, "tip": "소리·진동은 팬 구속·모터·압축기 과부하 계통 코드를 우선 보여 줍니다."}, {"id": "power", "label": "전원 안 켜짐", "chip": true, "pats": ["전원안", "전원이안", "안켜", "안켜짐", "안들어", "꺼짐", "꺼져", "전원불량", "전원이꺼", "전원안들", "전기가안", "전원이상", "전원부", "차단기내려", "차단기떨어", "누전차단기", "전원공급"], "terms": {"전원이끊": 10, "전원선": 8, "전원부": 8, "전원코드": 8, "전원": 8, "차단기": 9, "정전": 8, "설정값": 7, "불안정": 6, "퓨즈": 9, "결상": 8, "누전": 7, "전원이": 3, "단자": 3, "mcu": 3}, "cats": {"전원": 15, "설치·설정": 9, "통신": 2, "상태 표시": 3}, "tip": "전원 안 켜짐은 정전·차단기·전원선·설정값 초기화 계통을 우선 봅니다."}, {"id": "remote", "label": "리모컨 안 먹힘", "chip": true, "pats": ["리모컨", "리모콘", "수신부", "수신이안", "버튼안", "반응없", "반응이없", "터치안", "표시부터치", "무선리모컨", "유선리모컨"], "terms": {"유선리모컨": 12, "리모컨": 14, "중앙제어기": 7, "수신": 9, "터치": 6, "버튼": 6, "dpm": 6, "두절": 5, "연속입력": 6, "동시입력": 6, "표시부": 5, "통신": 3}, "cats": {"통신": 6, "설치": 6, "설치·설정": 6, "센서": 1}, "tip": "리모컨 불량은 리모컨·수신부·통신 두절 계통 코드를 우선 봅니다."}, {"id": "heat", "label": "난방 안 됨", "chip": true, "pats": ["난방안", "난방이안", "따뜻하지", "따뜻하지않", "온풍", "난방이안나", "난방안나", "난방불가", "난방이약", "히터"], "terms": {"난방": 9, "4-way": 7, "사방변": 9, "전환": 5, "가스보충": 5, "실외온도": 4, "전동변": 4, "eev": 4, "팽창": 4, "압축비": 3, "토출": 3, "밸브": 3, "난방운전": 8, "실외30": 5, "실외15": 5}, "cats": {"냉매·압력": 6, "냉매": 5, "센서": 4, "인버터·압축기": 4, "인버터": 3}, "tip": "난방 안 됨은 4-way 밸브(냉난방 전환)·가스 보충·제상 계통을 우선 봅니다."}, {"id": "freeze", "label": "실외기 결빙·성에", "chip": false, "pats": ["결빙", "성에", "얼음", "얼어", "동결", "동파", "제상"], "terms": {"결빙": 10, "동파": 9, "동결": 8, "제상": 9, "배관온도": 4, "실외온도": 4, "저온": 3, "열교환기": 3, "성에": 9}, "cats": {"냉매·압력": 6, "냉매": 6, "센서": 4}, "tip": "결빙·성에는 제상 운전·실외 온도 센서·동파 방지 계통을 봅니다."}, {"id": "overload", "label": "과부하·차단기", "chip": true, "pats": ["과부하", "과전류", "차단기", "누전", "차단기가내려", "전기가부족", "용량초과", "한꺼번에"], "terms": {"과부하": 10, "과전류": 10, "차단기": 9, "누전": 9, "결상": 7, "과열": 4, "고온": 3, "전류": 4, "용량": 4}, "cats": {"인버터·압축기": 7, "인버터": 6, "전원": 6, "통신": 2}, "tip": "과부하·차단기는 압축기 과전류·고온 보호 회로를 우선 봅니다."}];
+const SYM_NORM = s => String(s || '').toLowerCase().replace(/\s+/g, '');
+function detectSymptoms(q){
+  const qn = SYM_NORM(q);
+  if (!qn) return [];
+  /* 코드(E101·CH21·604)는 기존 코드 검색이 전담한다 */
+  if (/^[a-z]{0,3}\d{1,4}$/.test(qn)) return [];
+  return SYMPTOM_DICT.filter(s => s.pats.some(p => qn.indexOf(p) >= 0));
+}
+function symptomRawScore(e, syms){
+  if (!syms.length) return 0;
+  const text = SYM_NORM([e.cause, e.check, (e.steps || []).join(' '), e.category, (e.device || []).join(' '),
+    e.sectionTitle, e.section, e.display].join(' '));
+  let best = 0;
+  for (const sym of syms){
+    let sc = 0;
+    for (const term in sym.terms){ if (text.indexOf(term) >= 0) sc += sym.terms[term]; }
+    for (const cat in sym.cats){
+      if (e.category === cat || e.category.indexOf(cat) >= 0) sc += sym.cats[cat];
+    }
+    if (sc > best) best = sc;
+  }
+  return best;
+}
 const BRAND_FILTERS = [{id:'all', name:'전체'}].concat(DATA.brands.map(b => ({id:b.id, name:b.short, color:b.color})));
 const DEVICES = ['전체','시스템','4WAY','1WAY','덕트','벽걸이','스탠드','창문형','이동식','멀티','카세트','실외기','EHS','FCU'];
 /* 코드 시리즈 — 브랜드마다 쓰는 접두어가 달라 현장에서 헷갈리는 부분을 한 줄로 구분한다 */
@@ -1705,6 +1751,14 @@ function buildChips(){
     $('#q').value = b.dataset.q; state.q = b.dataset.q; state.limit = 40;
     $('#searchbox').classList.add('has-value'); renderList(); $('#main').scrollTop = 0;
   });
+  $('#symptomChips').innerHTML = SYMPTOM_DICT.filter(s => s.chip).map(s =>
+    `<button type="button" data-sym="${s.id}" aria-pressed="false">${s.label}</button>`).join('');
+  $('#symptomChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-sym]'); if (!b) return;
+    const sym = SYMPTOM_DICT.find(s => s.id === b.dataset.sym); if (!sym) return;
+    $('#q').value = sym.label; state.q = sym.label; state.limit = 40;
+    $('#searchbox').classList.add('has-value'); renderList(); $('#main').scrollTop = 0;
+  });
 }
 
 function isNumQuery(q){ return /^\d{1,3}$/.test(norm(q)); }
@@ -1750,6 +1804,7 @@ function scoreEntry(e, q){
 function filtered(){
   const out = [];
   const numeric = isNumQuery(state.q);   /* 숫자만 검색 = 브랜드·시리즈·종류 통합 */
+  const syms = detectSymptoms(state.q);  /* v18: 증상 한 줄 검색 */
   let pool = DATA.entries;
   if (state.view === 'fav') pool = favIds.map(entryById).filter(Boolean);
   else if (state.view === 'recent') pool = recentIds.map(entryById).filter(Boolean);
@@ -1759,25 +1814,37 @@ function filtered(){
       if (state.series !== 'all' && seriesOf(e).indexOf(state.series) < 0) continue;
       if (state.device !== '전체' && e.device.indexOf(state.device) < 0) continue;
     }
-    const s = scoreEntry(e, state.q);
-    if (s > 0) out.push([s, e]);
+    const cs = scoreEntry(e, state.q);
+    const rs = syms.length ? symptomRawScore(e, syms) : 0;
+    if (cs > 0 || rs > 0) out.push({ s: cs, rs: rs, e: e });
   }
-  if (state.view !== 'all') return out.map(x => x[1]);
+  if (state.view !== 'all') return out.map(x => x.e);
   const border = Object.fromEntries(DATA.brands.map((b, i) => [b.id, i]));
   const isCode = e => e.kind === 'code' ? 0 : 1;
   /* 숫자 통합 검색에서는 실제 표시창에 가장 많이 뜨는 E 표기를 C 표기보다 먼저 보여 준다 */
   const cRank = e => (seriesOf(e).indexOf('C') >= 0 ? 1 : 0);
   const numMode2 = isNumQuery(state.q);
-  // 정확/접두 일치가 있으면 약한 일치(절 제목 등)는 접어 둔다
-  const top = out.length ? Math.max.apply(null, out.map(x => x[0])) : 0;
-  const kept = top >= 70 ? out.filter(x => x[0] >= 40) : out.slice();
+  let kept, scoreKey;
+  if (syms.length && out.some(x => x.rs > 0)){
+    /* 증상 검색: 증상 점수 상위(최고점의 72% 이상)를 의심 코드로 묶고, 코드 일치가 있으면 함께 앞세운다 */
+    const maxRs = Math.max.apply(null, out.map(x => x.rs));
+    const cut = Math.max(18, Math.round(maxRs * 0.72));
+    kept = out.filter(x => x.rs >= cut || x.s >= 50);
+    kept.forEach(x => { x.fin = Math.max(x.s, x.rs >= cut ? Math.round(50 + (x.rs / maxRs) * 50) : 0); });
+    scoreKey = x => x.fin;
+  } else {
+    // 정확/접두 일치가 있으면 약한 일치(절 제목 등)는 접어 둔다
+    const top = out.length ? Math.max.apply(null, out.map(x => x.s)) : 0;
+    kept = top >= 70 ? out.filter(x => x.s >= 40) : out.slice();
+    scoreKey = x => x.s;
+  }
   kept.sort((a, b) =>
-    b[0] - a[0] ||
-    (numMode2 ? cRank(a[1]) - cRank(b[1]) : 0) ||
-    (border[a[1].brand] ?? 9) - (border[b[1].brand] ?? 9) ||
-    isCode(a[1]) - isCode(b[1]) ||
-    (a[1].codes[0] || a[1].display).localeCompare(b[1].codes[0] || b[1].display, 'ko', {numeric: true}));
-  return kept.map(x => x[1]);
+    scoreKey(b) - scoreKey(a) ||
+    (numMode2 ? cRank(a.e) - cRank(b.e) : 0) ||
+    (border[a.e.brand] ?? 9) - (border[b.e.brand] ?? 9) ||
+    isCode(a.e) - isCode(b.e) ||
+    (a.e.codes[0] || a.e.display).localeCompare(b.e.codes[0] || b.e.display, 'ko', {numeric: true}));
+  return kept.map(x => x.e);
 }
 
 /* 검색어에 가장 맞는 코드를 골라 카드·시트에 그대로 보여 준다 (E101로 찾으면 E101, 604로 찾으면 604가 붙은 코드) */
@@ -1817,20 +1884,38 @@ function renderList(){
   const show = list.slice(0, state.limit);
   /* 숫자만 검색하면 필터를 잠시 비커 둔다 — 결과는 전체 브랜드·시리즈 통합 */
   const numMode = isNumQuery(state.q);
+  const syms = detectSymptoms(state.q);
   const filtersEl = $('#tab-search .filters');
   if (filtersEl) filtersEl.classList.toggle('dim', numMode);
   const viewName = state.view === 'fav' ? '★ 즐겨찾기' : state.view === 'recent' ? '최근 본 코드' : '';
   $('#listTitle').textContent = state.q
-    ? (isNumQuery(state.q) ? `‘${state.q}’ 통합 검색 · 전체 브랜드` : `‘${state.q}’ 검색`)
+    ? (numMode ? `‘${state.q}’ 통합 검색 · 전체 브랜드` : (syms.length ? `‘${state.q}’ 증상 검색` : `‘${state.q}’ 검색`))
     : (viewName || (state.brand === 'all' ? '전체 코드' : brandMap[state.brand].name));
   $('#listCount').textContent = list.length ? `${list.length}건 중 ${show.length}건` : '0건';
+  /* v18: 증상 칩 활성 표시 + 증상 안내 배너 */
+  $$('#symptomChips button').forEach(b => {
+    const on = syms.some(s => s.id === b.dataset.sym);
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const sb = $('#symptomBanner');
+  if (sb){
+    if (syms.length){
+      sb.hidden = false;
+      sb.innerHTML = `<div class="sb-tags">${syms.map(s => `<span class="sb-tag">${esc(s.label)}</span>`).join('')}</div>`
+        + `706건 DB의 원인·점검 문구를 증상 키워드로 점수화한 <b>의심 코드 ${list.length}건</b>입니다.`
+        + ` 화면에 실제 코드가 보이면 코드(E101·CH21)로 다시 검색하세요.`
+        + syms.filter(s => s.tip).map(s => `<span class="sb-note">${esc(s.tip)}</span>`).join('');
+    } else { sb.hidden = true; sb.innerHTML = ''; }
+  }
   const cards = $('#cards');
   if (!list.length){
     cards.innerHTML = state.view === 'fav'
       ? `<div class="empty"><b>즐겨찾기가 비어 있습니다</b>카드 오른쪽 ★를 누르면 여기에 모입니다.<div><a class="mini-btn" data-viewall="1">전체 코드 보기 →</a></div></div>`
       : state.view === 'recent'
       ? `<div class="empty"><b>최근 본 코드가 없습니다</b>코드 카드를 열면 자동으로 쌓입니다.<div><a class="mini-btn" data-viewall="1">전체 코드 보기 →</a></div></div>`
-      : `<div class="empty"><b>찾는 코드가 없습니다</b>숫자만 넣으면 브랜드·시리즈 상관없이 통합 검색합니다(604). 접두어까지 넣으면 정확하게 찾습니다(E604·CH21).<br>표에 없는 코드는 제조사 고객센터에서 확인합니다.<div><a class="mini-btn" data-goled="1">LED로 찾기 →</a></div></div>`;
+      : (syms.length
+        ? `<div class="empty"><b>이 증상에 맞는 코드를 찾지 못했습니다</b>다른 말로 바꿔 보거나(예: ‘물 떨어짐’, ‘찬바람’) 브랜드 필터를 ‘전체’로 두고 다시 찾아보세요.<br>표에 없는 코드는 제조사 고객센터에서 확인합니다.<div><a class="mini-btn" data-goled="1">LED로 찾기 →</a></div></div>`
+        : `<div class="empty"><b>찾는 코드가 없습니다</b>숫자만 넣으면 브랜드·시리즈 상관없이 통합 검색합니다(604). 접두어까지 넣으면 정확하게 찾습니다(E604·CH21).<br>표에 없는 코드는 제조사 고객센터에서 확인합니다.<div><a class="mini-btn" data-goled="1">LED로 찾기 →</a></div></div>`);
     const va = $('[data-viewall]', cards);
     if (va) va.addEventListener('click', () => { state.view = 'all'; $$('#viewChips .chip').forEach(c => c.classList.toggle('on', c.dataset.view === 'all')); renderList(); });
     const g = $('[data-goled]', cards);
