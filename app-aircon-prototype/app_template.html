@@ -1906,9 +1906,9 @@ function filtered(){
   const numMode2 = isNumQuery(state.q);
   let kept, scoreKey;
   if (syms.length && out.some(x => x.rs > 0)){
-    /* 증상 검색: 증상 점수 상위(최고점의 72% 이상)를 의심 코드로 묶고, 코드 일치가 있으면 함께 앞세운다 */
+    /* 증상 검색: 증상 점수 상위(최고점의 80% 이상)를 의심 코드로 묶고, 코드 일치가 있으면 함께 앞세운다 */
     const maxRs = Math.max.apply(null, out.map(x => x.rs));
-    const cut = Math.max(18, Math.round(maxRs * 0.72));
+    const cut = Math.max(18, Math.round(maxRs * 0.8));
     kept = out.filter(x => x.rs >= cut || x.s >= 50);
     kept.forEach(x => { x.fin = Math.max(x.s, x.rs >= cut ? Math.round(50 + (x.rs / maxRs) * 50) : 0); });
     scoreKey = x => x.fin;
